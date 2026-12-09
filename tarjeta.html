@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <title>¡Felices Fiestas! — Haften</title>
+  <meta name="description" content="Este 2026 fue posible gracias a ustedes. ¡Vamos por un gran 2027! — Haften">
+  <meta property="og:title" content="¡Felices Fiestas! — Haften">
+  <meta property="og:description" content="Gracias, clientes, proveedores y amigos, por su confianza y por formar parte de nuestro camino. ¡Vamos por un gran 2027!">
+  <meta name="theme-color" content="#05162a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #05162a;
+      --navy-2: #0a2038;
+      --navy-3: #10294a;
+      --wine: #7b241b;
+      --wine-2: #9a3326;
+      --wine-3: #5f1b14;
+      --wine-lt: #c0473a;
+      --gold: #f3c97a;
+      --depth: 16px;
+      --cw: min(88vw, 440px, calc((100svh - 150px) * .8));
+      --ch: calc(var(--cw) * 1.25);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(900px 600px at 80% -10%, rgba(123, 36, 27, .45), transparent 60%),
+        radial-gradient(700px 520px at -10% 110%, rgba(123, 36, 27, .30), transparent 60%),
+        radial-gradient(1200px 800px at 50% 50%, #0b2440, var(--navy) 70%);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    /* rejilla técnica sutil, como en el sitio */
+    .grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    }
+
+    /* ─── barra superior ─── */
+    .top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(18px, env(safe-area-inset-top)) clamp(18px, 4vw, 40px) 0;
+    }
+
+    .top a.logo img {
+      height: 26px;
+      display: block;
+      opacity: .92
+    }
+
+    .top .tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .62);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top .tag::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--wine-lt);
+      border-radius: 2px
+    }
+
+    /* ─── escena 3D ─── */
+    .stage {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      perspective: 1400px;
+      padding-top: 30px;
+    }
+
+    .float {
+      transform-style: preserve-3d;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    .card {
+      position: relative;
+      width: var(--cw);
+      height: var(--ch);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      will-change: transform;
+      outline: none;
+    }
+
+    .card.intro {
+      animation: intro 1.8s cubic-bezier(.16, 1, .3, 1) both
+    }
+
+    @keyframes intro {
+      0% {
+        transform: translateZ(-900px) rotateY(-200deg) rotateX(25deg);
+        opacity: 0
+      }
+
+      30% {
+        opacity: 1
+      }
+
+      100% {
+        transform: none
+      }
+    }
+
+    /* grosor: láminas apiladas */
+    .slice {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #3a120d, var(--wine-3) 45%, #2a0c08);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .face .bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 50% 108%, rgba(192, 71, 58, .55), transparent 60%),
+        radial-gradient(80% 50% at 90% -5%, rgba(123, 36, 27, .55), transparent 65%),
+        linear-gradient(165deg, #0e2a4b 0%, var(--navy) 55%, #030e1c 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+
+    .face .bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, #000, transparent 70%);
+      -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+    }
+
+    /* brillo que sigue la inclinación */
+    .face .shine {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 255, 255, .22), transparent 45%);
+      mix-blend-mode: soft-light;
+      transform: translateZ(1px);
+    }
+
+    .face .frame {
+      position: absolute;
+      inset: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(243, 201, 122, .28);
+      transform: translateZ(10px);
+      pointer-events: none;
+    }
+
+    .face .frame::before,
+    .face .frame::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--wine-lt);
+    }
+
+    .face .frame::before {
+      top: -2px;
+      left: -2px;
+      border-right: 0;
+      border-bottom: 0;
+      border-top-left-radius: 18px
+    }
+
+    .face .frame::after {
+      bottom: -2px;
+      right: -2px;
+      border-left: 0;
+      border-top: 0;
+      border-bottom-right-radius: 18px
+    }
+
+    .front {
+      transform: translateZ(calc(var(--depth) / 2))
+    }
+
+    .back {
+      transform: rotateY(180deg) translateZ(calc(var(--depth) / 2))
+    }
+
+    /* capas con profundidad real */
+    .layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .f-logo {
+      top: 9%;
+      transform: translateZ(55px)
+    }
+
+    .f-logo img {
+      width: 62%;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55))
+    }
+
+    .f-sparkler {
+      inset: 0;
+      transform: translateZ(30px)
+    }
+
+    #sparkler {
+      width: 100%;
+      height: 100%
+    }
+
+    .f-title {
+      top: 27%;
+      transform: translateZ(95px);
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .script {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      line-height: .9;
+      color: #fff;
+      font-size: calc(var(--cw) * .27);
+      text-shadow:
+        0 0 6px rgba(255, 255, 255, .85),
+        0 0 22px rgba(255, 244, 220, .55),
+        0 0 48px rgba(243, 201, 122, .35),
+        0 14px 22px rgba(0, 0, 0, .55);
+      animation: glow 3.2s ease-in-out infinite;
+    }
+
+    .script.l2 {
+      margin-left: 8%
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        filter: brightness(1)
+      }
+
+      50% {
+        filter: brightness(1.18)
+      }
+    }
+
+    .f-year {
+      bottom: 8%;
+      transform: translateZ(40px);
+      align-items: center;
+      gap: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: calc(var(--cw) * .032);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .f-year i {
+      width: 26px;
+      height: 1px;
+      background: rgba(243, 201, 122, .6)
+    }
+
+    /* reverso */
+    .b-content {
+      position: absolute;
+      inset: 11% 10%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform-style: preserve-3d;
+    }
+
+    .b-mini {
+      transform: translateZ(40px);
+      width: 38%;
+      margin-bottom: 7%;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .5))
+    }
+
+    .b-head {
+      transform: translateZ(70px);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.12;
+      font-size: calc(var(--cw) * .072);
+      text-shadow: 0 10px 20px rgba(0, 0, 0, .5);
+    }
+
+    .b-head em {
+      font-style: normal;
+      color: var(--gold)
+    }
+
+    .b-rule {
+      transform: translateZ(45px);
+      width: 54px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--wine-lt);
+      margin: 7% 0;
+      box-shadow: 0 0 16px rgba(192, 71, 58, .8)
+    }
+
+    .b-body {
+      transform: translateZ(50px);
+      font-weight: 300;
+      font-size: calc(var(--cw) * .043);
+      line-height: 1.55;
+      color: rgba(255, 255, 255, .85);
+      text-wrap: balance;
+    }
+
+    .b-cta {
+      transform: translateZ(85px);
+      margin-top: 8%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: calc(var(--cw) * .066);
+      letter-spacing: -.02em;
+      background: linear-gradient(90deg, #fff, var(--gold), #fff);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sheen 4s linear infinite;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55));
+    }
+
+    @keyframes sheen {
+      to {
+        background-position: -200% 0
+      }
+    }
+
+    /* sombra en el piso */
+    .floor {
+      position: absolute;
+      left: 50%;
+      bottom: calc(50% - var(--ch) / 2 - 46px);
+      width: calc(var(--cw) * .9);
+      height: 40px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), transparent 70%);
+      filter: blur(6px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* controles */
+    .actions {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .02em;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      background: var(--wine);
+      box-shadow: 0 10px 24px rgba(123, 36, 27, .45), inset 0 1px 0 rgba(255, 255, 255, .2);
+      transition: transform .2s, background .2s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--wine-2);
+      transform: translateY(-2px)
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, .08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+      backdrop-filter: blur(8px)
+    }
+
+    .btn.ghost:hover {
+      background: rgba(255, 255, 255, .14)
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .hint {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 3;
+      font-size: 12px;
+      padding: 0 16px;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: .04em;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 54px;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      z-index: 6;
+      background: #fff;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: .3s;
+      pointer-events: none;
+    }
+
+    .toast.on {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    @media (max-height: 640px) {
+      .top .tag {
+        display: none
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .float,
+      .card.intro,
+      .script,
+      .b-cta {
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="grid" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="logo" href="/" aria-label="Ir al sitio de Haften"><img src="assets/logos/logo-haften-white.png" alt="Haften"></a>
+    <span class="tag">Temporada 2026</span>
+  </header>
+
+  <main class="stage">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="float">
+      <div class="card intro" id="card" role="button" tabindex="0"
+        aria-label="Tarjeta de felicitación de Haften. Toca para voltearla.">
+        <!-- láminas del grosor (se generan en JS) -->
+
+        <section class="face front" aria-label="Frente: ¡Felices Fiestas!">
+          <div class="bg"></div>
+          <div class="layer f-sparkler"><canvas id="sparkler" aria-hidden="true"></canvas></div>
+          <div class="layer f-logo"><img src="assets/logos/logo-haften-white.png" alt="Haften"></div>
+          <div class="layer f-title">
+            <h1 class="script">¡Felices</h1>
+            <span class="script l2" aria-hidden="false">Fiestas!</span>
+          </div>
+          <div class="layer f-year"><i></i>2026 · 2027<i></i></div>
+          <div class="frame"></div>
+          <div class="shine"></div>
+        </section>
+
+        <section class="face back" aria-label="Reverso: mensaje de agradecimiento">
+          <div class="bg"></div>
+          <div class="b-content">
+            <img class="b-mini" src="assets/logos/logo-haften-white.png" alt="">
+            <p class="b-head">Este <em>2026</em> fue posible gracias a ustedes.</p>
+            <span class="b-rule"></span>
+            <p class="b-body">Gracias, clientes, proveedores y amigos, por su confianza y por formar parte de nuestro
+              camino.</p>
+            <p class="b-cta">¡Vamos por un gran 2027!</p>
+          </div>
+          <div class="frame"></div>
+          <div class="shine"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="flipBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-3-6.7" />
+          <path d="M21 3v6h-6" />
+        </svg>
+        <span id="flipTxt">Leer mensaje</span>
+      </button>
+      <button class="btn ghost" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+        </svg>
+        Compartir
+      </button>
+    </div>
+  </main>
+
+  <p class="hint" id="hint">Mueve el cursor o inclina tu teléfono · toca la tarjeta para voltearla</p>
+  <div class="toast" id="toast">Enlace copiado</div>
+
+  <script>
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const card = document.getElementById('card');
+      const flipBtn = document.getElementById('flipBtn');
+      const flipTxt = document.getElementById('flipTxt');
+
+      /* ── grosor de la tarjeta ── */
+      const DEPTH = 16, SLICES = 14;
+      for (let i = 0; i < SLICES; i++) {
+        const s = document.createElement('div');
+        s.className = 'slice';
+        const z = -DEPTH / 2 + (DEPTH * i) / (SLICES - 1);
+        s.style.transform = `translateZ(${z}px)`;
+        card.prepend(s);
+      }
+
+      /* ── inclinación + volteo ── */
+      let flipped = false, tx = 0, ty = 0, cx = 0, cy = 0, rot = 0, rotTarget = 0, ready = false;
+      setTimeout(() => { card.classList.remove('intro'); ready = true; }, reduce ? 0 : 1800);
+
+      const setTarget = (nx, ny) => { tx = ny * -14; ty = nx * 18; };
+      addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        setTarget(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+      });
+      document.addEventListener('mouseleave', () => setTarget(0, 0));
+
+      const onTilt = e => {
+        if (e.gamma == null) return;
+        const g = Math.max(-30, Math.min(30, e.gamma)) / 30;
+        const b = Math.max(-30, Math.min(30, (e.beta || 45) - 45)) / 30;
+        setTarget(g, b);
+      };
+      addEventListener('deviceorientation', onTilt);
+
+      const flip = () => {
+        flipped = !flipped;
+        rotTarget += 180;
+        flipTxt.textContent = flipped ? 'Ver portada' : 'Leer mensaje';
+        burst(innerWidth / 2, innerHeight / 2, 60);
+        // iOS pide permiso para el giroscopio
+        if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          DeviceOrientationEvent.requestPermission().catch(() => { });
+        }
+      };
+      card.addEventListener('click', flip);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+      flipBtn.addEventListener('click', flip);
+
+      const shines = card.querySelectorAll('.shine');
+      let t0 = performance.now();
+      const loop = now => {
+        const k = reduce ? 1 : 0.08;
+        cx += (tx - cx) * k; cy += (ty - cy) * k;
+        rot += (rotTarget - rot) * (reduce ? 1 : 0.075);
+        const idle = reduce ? 0 : Math.sin((now - t0) / 1600) * 3;
+        if (ready) card.style.transform = `rotateX(${cx}deg) rotateY(${cy + rot + idle}deg)`;
+        const sx = 50 + (cy + idle) * 2.2, sy = 30 - cx * 2.2;
+        shines.forEach(s => { s.style.setProperty('--sx', sx + '%'); s.style.setProperty('--sy', sy + '%'); });
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+
+      /* ── compartir ── */
+      const toast = document.getElementById('toast');
+      document.getElementById('shareBtn').addEventListener('click', async () => {
+        const data = { title: '¡Felices Fiestas! — Haften', text: 'Este 2026 fue posible gracias a ustedes. ¡Vamos por un gran 2027!', url: location.href };
+        try {
+          if (navigator.share) { await navigator.share(data); return; }
+          await navigator.clipboard.writeText(location.href);
+          toast.textContent = 'Enlace copiado'; toast.classList.add('on');
+          setTimeout(() => toast.classList.remove('on'), 1800);
+        } catch (e) { }
+      });
+
+      /* ── fondo: bokeh + confeti ── */
+      const fx = document.getElementById('fx'), c = fx.getContext('2d');
+      let W, H, DPR;
+      const resize = () => {
+        DPR = Math.min(2, devicePixelRatio || 1);
+        W = innerWidth; H = innerHeight;
+        fx.width = W * DPR; fx.height = H * DPR;
+        c.setTransform(DPR, 0, 0, DPR, 0, 0);
+      };
+      resize(); addEventListener('resize', resize);
+
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const bokehCols = ['243,201,122', '255,255,255', '192,71,58', '255,226,170'];
+      const bokeh = Array.from({ length: Math.round(Math.min(46, innerWidth / 26)) }, () => ({
+        x: Math.random(), y: Math.random(), r: rnd(6, 42), a: rnd(.05, .22),
+        vx: rnd(-.00008, .00008), vy: rnd(-.00018, -.00004), ph: rnd(0, 6.28), col: bokehCols[(Math.random() * 4) | 0]
+      }));
+      const confCols = ['#ffffff', '#c0473a', '#7b241b', '#f3c97a', '#e9edf3'];
+      const newConf = (x, y, burstV) => ({
+        x: x ?? rnd(0, W), y: y ?? rnd(-H, -10), w: rnd(5, 9), h: rnd(9, 16),
+        vx: burstV ? rnd(-burstV, burstV) : rnd(-.4, .4), vy: burstV ? rnd(-burstV * 1.3, burstV * .3) : rnd(.6, 1.6),
+        rot: rnd(0, 6.28), vr: rnd(-.12, .12), tilt: rnd(0, 6.28), col: confCols[(Math.random() * 5) | 0], life: burstV ? 1 : null
+      });
+      const confetti = reduce ? [] : Array.from({ length: Math.round(Math.min(70, innerWidth / 14)) }, () => newConf(undefined, rnd(-H, H)));
+      const burst = (x, y, n) => { if (reduce) return; for (let i = 0; i < n; i++) confetti.push(newConf(x, y, 7)); };
+
+      const drawBg = now => {
+        c.clearRect(0, 0, W, H);
+        for (const b of bokeh) {
+          b.x += b.vx; b.y += b.vy;
+          if (b.y < -.1) { b.y = 1.1; b.x = Math.random(); }
+          const a = b.a * (0.7 + 0.3 * Math.sin(now / 1400 + b.ph));
+          const g = c.createRadialGradient(b.x * W, b.y * H, 0, b.x * W, b.y * H, b.r);
+          g.addColorStop(0, `rgba(${b.col},${a})`);
+          g.addColorStop(.7, `rgba(${b.col},${a * .6})`);
+          g.addColorStop(1, `rgba(${b.col},0)`);
+          c.fillStyle = g; c.beginPath(); c.arc(b.x * W, b.y * H, b.r, 0, 6.283); c.fill();
+        }
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const p = confetti[i];
+          if (p.life != null) { p.vy += .18; p.vx *= .985; p.life -= .006; }
+          p.x += p.vx + Math.sin(now / 700 + p.tilt) * .3; p.y += p.vy; p.rot += p.vr; p.tilt += .05;
+          if (p.life != null && (p.life <= 0 || p.y > H + 20)) { confetti.splice(i, 1); continue; }
+          if (p.life == null && p.y > H + 20) Object.assign(p, newConf(), { y: -20 });
+          c.save(); c.translate(p.x, p.y); c.rotate(p.rot);
+          c.globalAlpha = p.life != null ? Math.min(1, p.life * 1.5) : .85;
+          c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2 * Math.cos(p.tilt), p.w, p.h * Math.cos(p.tilt));
+          c.restore();
+        }
+      };
+
+      /* ── bengala en la tarjeta ── */
+      const sp = document.getElementById('sparkler'), s = sp.getContext('2d');
+      let SW, SH;
+      const sResize = () => {
+        const r = sp.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+        SW = card.offsetWidth; SH = card.offsetHeight;
+        sp.width = SW * d; sp.height = SH * d; s.setTransform(d, 0, 0, d, 0, 0);
+      };
+      sResize(); addEventListener('resize', sResize);
+      const sparks = [];
+      const drawSparkler = now => {
+        s.clearRect(0, 0, SW, SH);
+        const ox = SW * .5, oy = SH * .66, stickBot = SH * .97;
+        // varilla
+        s.strokeStyle = 'rgba(220,220,225,.75)'; s.lineWidth = 2.2; s.lineCap = 'round';
+        s.beginPath(); s.moveTo(ox, oy); s.lineTo(ox + SW * .015, stickBot); s.stroke();
+        // núcleo brillante
+        const flick = 0.85 + Math.random() * 0.3;
+        const g = s.createRadialGradient(ox, oy, 0, ox, oy, SW * .14 * flick);
+        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.15, 'rgba(255,236,190,.7)');
+        g.addColorStop(.5, 'rgba(243,201,122,.18)'); g.addColorStop(1, 'rgba(243,201,122,0)');
+        s.fillStyle = g; s.beginPath(); s.arc(ox, oy, SW * .14 * flick, 0, 6.283); s.fill();
+        // chispas
+        const n = reduce ? 0 : 7;
+        for (let i = 0; i < n; i++) {
+          const a = rnd(0, 6.283), v = rnd(1.2, 4.2);
+          sparks.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.5, 1), branch: Math.random() < .25 });
+        }
+        s.globalCompositeOperation = 'lighter';
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          const px = p.x, py = p.y;
+          p.vy += .05; p.x += p.vx; p.y += p.vy; p.life -= .035;
+          if (p.life <= 0) {
+            if (p.branch) for (let k = 0; k < 3; k++) { const a = rnd(0, 6.283); sparks.push({ x: p.x, y: p.y, vx: Math.cos(a) * 1.4, vy: Math.sin(a) * 1.4, life: .35, branch: false }); }
+            sparks.splice(i, 1); continue;
+          }
+          s.strokeStyle = `rgba(255,${200 + (p.life * 55) | 0},${120 + (p.life * 100) | 0},${p.life})`;
+          s.lineWidth = 1.3;
+          s.beginPath(); s.moveTo(px, py); s.lineTo(p.x, p.y); s.stroke();
+        }
+        s.globalCompositeOperation = 'source-over';
+      };
+
+      const frame = now => { drawBg(now); drawSparkler(now); requestAnimationFrame(frame); };
+      requestAnimationFrame(frame);
+      if (!reduce) setTimeout(() => burst(innerWidth / 2, innerHeight * .45, 90), 1500);
+    })();
+  </script>
+</body>
+
+</html>
