@@ -1515,6 +1515,7 @@
   <link rel="stylesheet" href="assets/css/catalogos.css">
   <link rel="stylesheet" href="assets/css/pro.css">
   <link rel="stylesheet" href="assets/css/comunicados.css">
+  <link rel="stylesheet" href="assets/css/ajustes.css">
 </head>
 
 <body>
@@ -1583,7 +1584,6 @@
           <div class="hx-tone"></div><div class="hx-lines"></div>
           <div class="hx-big">CATÁLOGOS</div>
         </div>
-        <span class="hx-tag t1" aria-hidden="true"><img src="assets/logos/dwyer-omega.png" alt=""></span><span class="hx-tag t2" aria-hidden="true"><img src="assets/logos/belimo.png" alt=""></span><span class="hx-tag t3" aria-hidden="true"><img src="assets/logos/senva.png" alt=""></span><span class="hx-tag t4" aria-hidden="true"><img src="assets/logos/setra-systems.png" alt=""></span>
         <div class="hx-float hx-f1" aria-hidden="true"><b>19</b><p>marcas con catálogo en PDF listo para descargar.</p></div>
         <div class="hx-float hx-f2" aria-hidden="true"><strong><i class="fa-solid fa-file-lines"></i>Fichas por modelo</strong><p>Termostatos, válvulas, sensores y más.</p></div>
         <div class="hx-content">
@@ -1599,7 +1599,7 @@
               <button type="submit" class="hx-go" aria-label="Buscar"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>Buscar</span></button>
             </div>
             <div class="hs-results" id="hsList" role="listbox" hidden></div>
-            <div class="hx-pop"><span>Populares:</span><button type="button" class="hx-chip" data-q="Belimo">Belimo</button><button type="button" class="hx-chip" data-q="Dwyer">Dwyer</button><button type="button" class="hx-chip" data-q="Johnson Controls">Johnson Controls</button><button type="button" class="hx-chip" data-q="Termostatos">Termostatos</button><button type="button" class="hx-chip" data-q="Fichas técnicas">Fichas técnicas</button></div>
+            <div class="hx-pop"><span>Líneas de producto:</span><a class="hx-chip" href="/marcas?q=v%C3%A1lvulas">Válvulas</a><a class="hx-chip" href="/marcas?q=sensores">Sensores</a><a class="hx-chip" href="/marcas?q=actuadores">Actuadores</a><a class="hx-chip" href="/marcas?q=humidificadores">Humidificadores</a><a class="hx-chip" href="/marcas?q=termostatos">Termostatos</a></div>
           </form>
           <div class="hx-row"><a href="#fichas" class="hx-btn hx-btn-ac"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Fichas técnicas</a><a href="/contacto" class="hx-btn hx-btn-ghost"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Pedir cotización</a></div>
         </div>
@@ -1653,7 +1653,7 @@
           </div>
           <div class="hx-doc hx-doc-front">
             <img src="assets/logos/logo-haften-white.png" alt="">
-            <div class="hx-doc-t">Catálogo<b>2026</b></div>
+            <div class="hx-doc-t">Catálogo<b>general</b></div>
             <div class="hx-doc-lines"><i></i><i></i><i></i><i></i></div>
             <div class="hx-doc-foot">HVAC · BMS · Medición de energía</div>
           </div>
@@ -1767,7 +1767,7 @@
           target="_blank" rel="noopener">haften.com.mx</a></span>
       <div class="footer-badges">
         <span class="f-badge"><i class="fa-solid fa-shield-check"></i>Distribuidor Autorizado</span>
-        <span class="f-badge"><i class="fa-solid fa-certificate"></i>+20 Años</span>
+        <span class="f-badge"><i class="fa-solid fa-certificate"></i>+<span data-years>27</span> años</span>
       </div>
     </div>
   </footer>
@@ -1835,7 +1835,7 @@
     const haftenCatalogs = [
   {
     "id": "haften-main",
-    "name": "Catálogo HAFTEN 2026",
+    "name": "Catálogo general HAFTEN",
     "file": "assets/catalogos/catalogo-haften-2026.pdf",
     "icon": "fa-solid fa-book-open",
     "size": "33.7 MB"
@@ -2054,7 +2054,7 @@
       "Modbus",
       "BMS"
     ],
-    "desc": "Catálogo 2026 de dispositivos BMS: controladores, gateways y pantallas para BACnet, KNX y Modbus."
+    "desc": "Catálogo de dispositivos BMS: controladores, gateways y pantallas para BACnet, KNX y Modbus."
   },
   {
     "id": "onicon",
@@ -2102,7 +2102,7 @@
       "Actuadores",
       "Controladores"
     ],
-    "desc": "Humidificadores, calentadores de ducto, actuadores, válvulas y controladores para HVAC."
+    "desc": "Humidificadores (vapor eléctrico, gas y adiabáticos), calefactores eléctricos, actuadores, válvulas de control y termostatos para hospitales, data centers y laboratorios."
   },
   {
     "id": "senva",
@@ -2136,24 +2136,7 @@
       "CO₂",
       "Precisión"
     ],
-    "desc": "Catálogo 2026 de instrumentos industriales: humedad, temperatura, CO₂ y punto de rocío."
-  },
-  {
-    "id": "setra",
-    "name": "Setra Systems",
-    "file": "/WebSite/DownloadFileCatalog?fileID=27",
-    "logo": "assets/logos/setra-systems.png",
-    "size": "9.1 MB",
-    "cats": [
-      "medicion",
-      "hvac"
-    ],
-    "tags": [
-      "Presión",
-      "Transmisores",
-      "Cuartos limpios"
-    ],
-    "desc": "Transmisores de presión diferencial para cuartos limpios, VAV y aplicaciones críticas de HVAC."
+    "desc": "Catálogo de instrumentos industriales: humedad, temperatura, CO₂ y punto de rocío."
   }
 ];
     const fichaGroups = [

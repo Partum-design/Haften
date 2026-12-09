@@ -213,17 +213,6 @@
       "destination": "/assets/catalogos/vaisala.pdf"
     },
     {
-      "source": "/WebSite/DownloadFileCatalog",
-      "has": [
-        {
-          "type": "query",
-          "key": "fileID",
-          "value": "27"
-        }
-      ],
-      "destination": "/assets/catalogos/setra.pdf"
-    },
-    {
       "source": "/documentos/flowcon.pdf",
       "destination": "/assets/catalogos/flowcon.pdf"
     },
