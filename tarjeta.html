@@ -16,9 +16,9 @@
   <meta name="theme-color" content="#0b0b0d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Great+Vibes&family=Lexend:wght@300;400;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <link rel="preload" as="image" href="assets/logos/logo-haften-white.png">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Great+Vibes&family=Lexend:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Great+Vibes&family=Lexend:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --red: #b32018;
@@ -446,9 +446,20 @@
       inset: 0;
       border-radius: 6px;
       pointer-events: none;
-      background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 255, 255, .2), transparent 45%);
-      mix-blend-mode: soft-light;
+      overflow: hidden;
       transform: translateZ(1px);
+    }
+
+    .shine::before {
+      content: "";
+      position: absolute;
+      left: -50%;
+      top: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .09), transparent 30%);
+      transform: translate(var(--sx, 0px), var(--sy, 0px));
+      will-change: transform;
     }
 
     .el {
@@ -738,12 +749,10 @@
       font-weight: 900;
       font-size: calc(var(--u)*9.4);
       letter-spacing: -.04em;
-      background: linear-gradient(90deg, #fff, var(--gold), #fff);
-      background-size: 200% 100%;
+      background: linear-gradient(180deg, #fff 20%, var(--gold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: sheen 3.5s linear infinite;
     }
 
     .ring .spin {
@@ -847,8 +856,7 @@
 
     .btn.ghost {
       background: rgba(255, 255, 255, .08);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
-      backdrop-filter: blur(8px)
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2)
     }
 
     .btn svg {
@@ -1016,12 +1024,12 @@
       /* ── PRELOADER: cuenta real de carga (fuentes + imágenes) con mínimo de 2.2 s ── */
       const pre = $('pre'), preBar = $('preBar'), preCount = $('preCount');
       let loaded = false, shown = 0;
-      const minTime = reduce ? 300 : 2200, tStart = performance.now();
+      const minTime = reduce ? 300 : 1600, tStart = performance.now();
       Promise.all([
         document.fonts ? document.fonts.ready : Promise.resolve(),
         ...[...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))
       ]).then(() => loaded = true);
-      setTimeout(() => loaded = true, 6000);
+      setTimeout(() => loaded = true, 3000);
       const tickPre = now => {
         const tp = Math.min(1, (now - tStart) / minTime);
         const target = loaded ? tp * 100 : Math.min(tp * 100, 88);
@@ -1044,7 +1052,7 @@
       }
 
       /* ── grosor ── */
-      const DEPTH = 18, SL = 14;
+      const DEPTH = 18, SL = 6;
       for (let i = 0; i < SL; i++) {
         const s = document.createElement('div'); s.className = 'slice';
         s.style.transform = `translateZ(${-DEPTH / 2 + DEPTH * i / (SL - 1)}px)`; card.prepend(s);
@@ -1079,7 +1087,7 @@
         cx += (tx - cx) * k; cy += (ty - cy) * k; rot += (rotT - rot) * (reduce ? 1 : .075);
         const idle = reduce ? 0 : Math.sin((now - t0) / 1700) * 3;
         if (ready) card.style.transform = `rotateX(${cx}deg) rotateY(${cy + rot + idle}deg)`;
-        const sx = 50 + (cy + idle) * 2.2 + '%', sy = 30 - cx * 2.2 + '%';
+        const sx = ((cy + idle) * 1.1) + '%', sy = (-20 - cx * 1.1) + '%';
         shines.forEach(s => { s.style.setProperty('--sx', sx); s.style.setProperty('--sy', sy); });
         bigword.style.transform = `translate(${-cy * 2.4}px, calc(-50% + ${cx * 2.4}px))`;
         requestAnimationFrame(loop);
@@ -1096,94 +1104,115 @@
         } catch (e) { }
       });
 
-      /* ── canvas helpers ── */
-      const fit = cv => {
-        const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect();
-        const w = cv.offsetWidth || r.width, h = cv.offsetHeight || r.height;
-        cv.width = w * d; cv.height = h * d; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+      /* ── canvas: todo optimizado para celular ── */
+      const mobile = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
+      const fit = (cv, maxD) => {
+        const d = Math.min(maxD, devicePixelRatio || 1);
+        const w = cv.offsetWidth, h = cv.offsetHeight;
+        cv.width = Math.max(1, w * d); cv.height = Math.max(1, h * d);
+        const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
         return { c, w, h };
       };
 
-      /* fondo de página: bokeh cálido + confeti */
-      const fx = $('fx'); let F = fit(fx);
+      /* sprites de bokeh pre-renderizados (un degradado por color, una sola vez) */
       const warm = ['255,206,140', '255,236,200', '216,38,28', '255,180,90', '255,255,255'];
-      const mkB = () => ({ x: Math.random(), y: Math.random(), r: rnd(8, 60), a: rnd(.04, .2), vy: rnd(-.00016, -.00003), vx: rnd(-.00006, .00006), ph: rnd(0, 6.3), col: warm[(Math.random() * warm.length) | 0] });
-      const bokeh = Array.from({ length: Math.round(Math.min(50, innerWidth / 24)) }, mkB);
+      const sprites = warm.map(col => {  /* 0 ámbar, 1 crema, 2 rojo, 3 naranja, 4 blanco */
+        const S = 64, cv = document.createElement('canvas'); cv.width = cv.height = S;
+        const c = cv.getContext('2d'), g = c.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+        g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(.75, `rgba(${col},.55)`); g.addColorStop(1, `rgba(${col},0)`);
+        c.fillStyle = g; c.fillRect(0, 0, S, S); return cv;
+      });
+      const mkB = () => ({ x: Math.random(), y: Math.random(), r: rnd(8, 60), a: rnd(.04, .2), vy: rnd(-.00016, -.00003), vx: rnd(-.00006, .00006), ph: rnd(0, 6.3), s: sprites[(Math.random() * sprites.length) | 0] });
+
+      /* fondo de página: bokeh + confeti (resolución 1x: es desenfocado) */
+      const fx = $('fx'); let F = fit(fx, 1);
+      const bokeh = Array.from({ length: mobile ? 16 : 30 }, mkB);
       const confCols = ['#ffffff', '#d8261c', '#b32018', '#f2c77c', '#d9d9d9'];
+      const MAXC = mobile ? 90 : 160;
       const newConf = (x, y, v) => ({
         x: x ?? rnd(0, F.w), y: y ?? rnd(-F.h, -10), w: rnd(5, 9), h: rnd(10, 17),
         vx: v ? rnd(-v, v) : rnd(-.4, .4), vy: v ? rnd(-v * 1.3, v * .3) : rnd(.6, 1.5),
         rot: rnd(0, 6.3), vr: rnd(-.12, .12), tilt: rnd(0, 6.3), col: confCols[(Math.random() * 5) | 0], life: v ? 1 : null
       });
-      const conf = reduce ? [] : Array.from({ length: Math.round(Math.min(60, innerWidth / 16)) }, () => newConf(undefined, rnd(-F.h, F.h)));
-      function burst(x, y, n) { if (!reduce) for (let i = 0; i < n; i++) conf.push(newConf(x, y, 7.5)); }
+      const conf = reduce ? [] : Array.from({ length: mobile ? 24 : 45 }, () => newConf(undefined, rnd(-F.h, F.h)));
+      function burst(x, y, n) {
+        if (reduce) return;
+        n = Math.min(n, MAXC - conf.length); for (let i = 0; i < n; i++) conf.push(newConf(x, y, 7.5));
+      }
 
-      const drawPage = now => {
+      const drawPage = (now, dt) => {
         const { c, w, h } = F; c.clearRect(0, 0, w, h);
         for (const b of bokeh) {
-          b.x += b.vx; b.y += b.vy; if (b.y < -.1) { b.y = 1.1; b.x = Math.random(); }
-          const a = b.a * (.7 + .3 * Math.sin(now / 1500 + b.ph)), X = b.x * w, Y = b.y * h;
-          const g = c.createRadialGradient(X, Y, 0, X, Y, b.r);
-          g.addColorStop(0, `rgba(${b.col},${a})`); g.addColorStop(.75, `rgba(${b.col},${a * .55})`); g.addColorStop(1, `rgba(${b.col},0)`);
-          c.fillStyle = g; c.beginPath(); c.arc(X, Y, b.r, 0, 6.283); c.fill();
+          b.x += b.vx * dt; b.y += b.vy * dt; if (b.y < -.1) { b.y = 1.1; b.x = Math.random(); }
+          c.globalAlpha = b.a * (.7 + .3 * Math.sin(now / 1500 + b.ph));
+          c.drawImage(b.s, b.x * w - b.r, b.y * h - b.r, b.r * 2, b.r * 2);
         }
         for (let i = conf.length - 1; i >= 0; i--) {
           const p = conf[i];
-          if (p.life != null) { p.vy += .18; p.vx *= .985; p.life -= .006; }
-          p.x += p.vx + Math.sin(now / 700 + p.tilt) * .3; p.y += p.vy; p.rot += p.vr; p.tilt += .05;
+          if (p.life != null) { p.vy += .18 * dt; p.vx *= .985; p.life -= .006 * dt; }
+          p.x += (p.vx + Math.sin(now / 700 + p.tilt) * .3) * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.tilt += .05 * dt;
           if (p.life != null && (p.life <= 0 || p.y > h + 20)) { conf.splice(i, 1); continue; }
           if (p.life == null && p.y > h + 20) Object.assign(p, newConf(), { y: -20 });
-          c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.globalAlpha = p.life != null ? Math.min(1, p.life * 1.5) : .85;
-          c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2 * Math.cos(p.tilt), p.w, p.h * Math.cos(p.tilt)); c.restore();
+          const ct = Math.cos(p.tilt), co = Math.cos(p.rot), si = Math.sin(p.rot);
+          c.globalAlpha = p.life != null ? Math.min(1, p.life * 1.5) : .85;
+          c.setTransform(co, si, -si, co, p.x, p.y);
+          c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2 * ct, p.w, p.h * ct);
         }
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
       };
 
-      /* bokeh dentro de la tarjeta (efecto foto desenfocada) */
-      const cards = ['bokehF', 'bokehB'].map(id => {
-        const cv = $(id); return { cv, ...fit(cv), dots: Array.from({ length: 26 }, () => ({ ...mkB(), r: rnd(6, 34), a: rnd(.06, .26) })) };
+      /* bokeh dentro de la tarjeta: se pinta UNA vez (efecto foto) */
+      const paintCardBokeh = () => ['bokehF', 'bokehB'].forEach(id => {
+        const { c, w, h } = fit($(id), 1);
+        for (let i = 0; i < 22; i++) {
+          const b = mkB(), r = rnd(6, 34);
+          c.globalAlpha = rnd(.06, .26); c.drawImage(b.s, b.x * w - r, b.y * h - r, r * 2, r * 2);
+        }
       });
-      const drawCardBokeh = now => {
-        for (const k of cards) {
-          const { c, w, h } = k; c.clearRect(0, 0, w, h);
-          for (const b of k.dots) {
-            b.y += b.vy * .6; if (b.y < -.1) { b.y = 1.1; b.x = Math.random(); }
-            const a = b.a * (.65 + .35 * Math.sin(now / 1300 + b.ph)), X = b.x * w, Y = b.y * h;
-            const g = c.createRadialGradient(X, Y, 0, X, Y, b.r);
-            g.addColorStop(0, `rgba(${b.col},${a})`); g.addColorStop(.8, `rgba(${b.col},${a * .5})`); g.addColorStop(1, `rgba(${b.col},0)`);
-            c.fillStyle = g; c.beginPath(); c.arc(X, Y, b.r, 0, 6.283); c.fill();
-          }
-        }
-      };
+      paintCardBokeh();
 
-      /* bengala */
-      const spCv = $('sparkler'); let S = fit(spCv); const sparks = [];
-      const drawSpark = () => {
+      /* bengala: lienzo pequeño solo alrededor de la chispa */
+      const spCv = $('sparkler'); let S = fit(spCv, mobile ? 1.5 : 2); const sparks = [];
+      const drawSpark = dt => {
         const { c, w, h } = S; c.clearRect(0, 0, w, h);
         const ox = w * .62, oy = h * .69;
         c.strokeStyle = 'rgba(215,215,220,.7)'; c.lineWidth = 2; c.lineCap = 'round';
         c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox + w * .05, h * .99); c.stroke();
-        const f = .85 + Math.random() * .3, R = w * .13 * f;
-        const g = c.createRadialGradient(ox, oy, 0, ox, oy, R);
-        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.15, 'rgba(255,232,180,.7)'); g.addColorStop(.5, 'rgba(242,199,124,.18)'); g.addColorStop(1, 'rgba(242,199,124,0)');
-        c.fillStyle = g; c.beginPath(); c.arc(ox, oy, R, 0, 6.283); c.fill();
-        for (let i = 0; i < (reduce ? 0 : 7); i++) { const a = rnd(0, 6.283), v = rnd(1.2, 4.2); sparks.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.5, 1), br: Math.random() < .25 }); }
-        c.globalCompositeOperation = 'lighter';
+        const f = .85 + Math.random() * .3, R = w * .07 * f;
+        c.globalAlpha = .55; c.drawImage(sprites[1], ox - R * 2, oy - R * 2, R * 4, R * 4);
+        c.globalAlpha = .9; c.drawImage(sprites[4], ox - R * .6, oy - R * .6, R * 1.2, R * 1.2);
+        c.globalAlpha = 1; c.fillStyle = '#fff'; c.beginPath(); c.arc(ox, oy, 2.5, 0, 6.283); c.fill();
+        if (!reduce && sparks.length < (mobile ? 90 : 160)) for (let i = 0; i < (mobile ? 4 : 6); i++) {
+          const a = rnd(0, 6.283), v = rnd(1.2, 4.2);
+          sparks.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.5, 1), br: Math.random() < .2 });
+        }
+        c.lineWidth = 1.3; c.strokeStyle = '#ffe2a8';
         for (let i = sparks.length - 1; i >= 0; i--) {
           const p = sparks[i], px = p.x, py = p.y;
-          p.vy += .05; p.x += p.vx; p.y += p.vy; p.life -= .035;
-          if (p.life <= 0) { if (p.br) for (let k = 0; k < 3; k++) { const a = rnd(0, 6.283); sparks.push({ x: p.x, y: p.y, vx: Math.cos(a) * 1.4, vy: Math.sin(a) * 1.4, life: .35 }); } sparks.splice(i, 1); continue; }
-          c.strokeStyle = `rgba(255,${200 + p.life * 55 | 0},${120 + p.life * 100 | 0},${p.life})`; c.lineWidth = 1.3;
-          c.beginPath(); c.moveTo(px, py); c.lineTo(p.x, p.y); c.stroke();
+          p.vy += .05 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= .035 * dt;
+          if (p.life <= 0) {
+            if (p.br) for (let k = 0; k < 3; k++) { const a = rnd(0, 6.283); sparks.push({ x: p.x, y: p.y, vx: Math.cos(a) * 1.4, vy: Math.sin(a) * 1.4, life: .35 }); }
+            sparks.splice(i, 1); continue;
+          }
+          c.globalAlpha = p.life; c.beginPath(); c.moveTo(px, py); c.lineTo(p.x, p.y); c.stroke();
         }
-        c.globalCompositeOperation = 'source-over';
+        c.globalAlpha = 1;
       };
 
+      let rT;
       addEventListener('resize', () => {
-        F = fit(fx); S = fit(spCv);
-        cards.forEach(k => Object.assign(k, fit(k.cv)));
+        clearTimeout(rT);
+        rT = setTimeout(() => { F = fit(fx, 1); S = fit(spCv, mobile ? 1.5 : 2); paintCardBokeh(); }, 150);
       });
 
-      const frame = now => { drawPage(now); drawCardBokeh(now); drawSpark(); requestAnimationFrame(frame); };
+      /* bucle: delta de tiempo para que se mueva igual a 60 o 120 Hz; bengala solo con el frente visible */
+      let last = performance.now();
+      const frame = now => {
+        const dt = Math.min(3, (now - last) / 16.67); last = now;
+        drawPage(now, dt);
+        if (!flipped || Math.abs(rot - rotT) > 1) drawSpark(dt);
+        requestAnimationFrame(frame);
+      };
       requestAnimationFrame(frame);
     })();
   </script>
