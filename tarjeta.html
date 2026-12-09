@@ -11,26 +11,25 @@
   <title>¡Felices Fiestas! — Haften</title>
   <meta name="description" content="Este 2026 fue posible gracias a ustedes. ¡Vamos por un gran 2027! — Haften">
   <meta property="og:title" content="¡Felices Fiestas! — Haften">
-  <meta property="og:description" content="Gracias, clientes, proveedores y amigos, por su confianza y por formar parte de nuestro camino. ¡Vamos por un gran 2027!">
-  <meta name="theme-color" content="#05162a">
+  <meta property="og:description"
+    content="Gracias, clientes, proveedores y amigos, por su confianza y por formar parte de nuestro camino. ¡Vamos por un gran 2027!">
+  <meta name="theme-color" content="#0b0b0d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lexend:wght@300;400;600;700;800;900&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --navy: #05162a;
-      --navy-2: #0a2038;
-      --navy-3: #10294a;
-      --wine: #7b241b;
-      --wine-2: #9a3326;
-      --wine-3: #5f1b14;
-      --wine-lt: #c0473a;
-      --gold: #f3c97a;
-      --depth: 16px;
-      --cw: min(88vw, 440px, calc((100svh - 150px) * .8));
+      --red: #b32018;
+      --red-hi: #d8261c;
+      --ink: #0b0b0d;
+      --char: #17181b;
+      --gold: #f2c77c;
+      --depth: 18px;
+      --cw: min(90vw, 460px, calc((100svh - 120px) * .8));
       --ch: calc(var(--cw) * 1.25);
+      --u: calc(var(--cw) / 100);
     }
 
     *,
@@ -47,12 +46,9 @@
     }
 
     body {
-      font-family: 'Outfit', system-ui, sans-serif;
+      font-family: 'Lexend', system-ui, sans-serif;
       color: #fff;
-      background:
-        radial-gradient(900px 600px at 80% -10%, rgba(123, 36, 27, .45), transparent 60%),
-        radial-gradient(700px 520px at -10% 110%, rgba(123, 36, 27, .30), transparent 60%),
-        radial-gradient(1200px 800px at 50% 50%, #0b2440, var(--navy) 70%);
+      background: var(--ink);
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
       user-select: none;
@@ -60,6 +56,195 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* ════════ PRELOADER ════════ */
+    #pre {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      overflow: hidden;
+    }
+
+    #pre .pnl {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: var(--ink);
+      transition: transform 1s cubic-bezier(.77, 0, .18, 1);
+    }
+
+    #pre .pnl.l {
+      left: 0
+    }
+
+    #pre .pnl.r {
+      right: 0
+    }
+
+    #pre .pnl.red {
+      background: var(--red-hi);
+      transition-delay: .08s
+    }
+
+    #pre.open .pnl.l {
+      transform: translateX(-101%)
+    }
+
+    #pre.open .pnl.r {
+      transform: translateX(101%)
+    }
+
+    #pre .core {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      transition: opacity .35s, transform .5s;
+    }
+
+    #pre.open .core {
+      opacity: 0;
+      transform: scale(.92)
+    }
+
+    .pre-logo {
+      position: relative;
+      width: min(62vw, 300px);
+      overflow: hidden;
+    }
+
+    .pre-logo img {
+      width: 100%;
+      display: block;
+      clip-path: inset(0 100% 0 0);
+      animation: wipeIn 1.1s .25s cubic-bezier(.77, 0, .18, 1) forwards
+    }
+
+    .pre-logo::after {
+      content: "";
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      width: 10px;
+      background: var(--red-hi);
+      left: 0;
+      animation: bar 1.1s .25s cubic-bezier(.77, 0, .18, 1) forwards;
+    }
+
+    @keyframes wipeIn {
+      to {
+        clip-path: inset(0 0 0 0)
+      }
+    }
+
+    @keyframes bar {
+      0% {
+        left: 0
+      }
+
+      100% {
+        left: calc(100% - 10px);
+        opacity: 0
+      }
+    }
+
+    .pre-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: fade .5s 1s forwards
+    }
+
+    .pre-count {
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.4px #fff;
+      font-variant-numeric: tabular-nums;
+      min-width: 3.2ch;
+      text-align: right;
+    }
+
+    .pre-meta {
+      font-size: 11px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .6);
+      line-height: 1.7
+    }
+
+    .pre-meta b {
+      color: #fff;
+      font-weight: 700
+    }
+
+    .pre-track {
+      width: min(62vw, 300px);
+      height: 3px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 3px;
+      overflow: hidden;
+      opacity: 0;
+      animation: fade .5s 1s forwards
+    }
+
+    .pre-track i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--red-hi);
+      box-shadow: 0 0 12px var(--red-hi)
+    }
+
+    #pre svg.ang {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: min(48vw, 360px);
+      z-index: 1;
+    }
+
+    #pre svg.ang path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: draw 1.6s .4s cubic-bezier(.65, 0, .35, 1) forwards
+    }
+
+    #pre svg.ang2 {
+      position: absolute;
+      left: -2px;
+      top: -2px;
+      width: min(30vw, 220px);
+      z-index: 1;
+      transform: rotate(180deg)
+    }
+
+    #pre svg.ang2 path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: draw 1.6s .6s cubic-bezier(.65, 0, .35, 1) forwards
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes fade {
+      to {
+        opacity: 1
+      }
+    }
+
+    /* ════════ ESCENA ════════ */
     #fx {
       position: fixed;
       inset: 0;
@@ -69,60 +254,77 @@
       z-index: 0
     }
 
-    /* rejilla técnica sutil, como en el sitio */
-    .grid {
+    .vignette {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 45%, transparent 30%, rgba(0, 0, 0, .75) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 30%, transparent 70%, rgba(0, 0, 0, .6));
     }
 
-    /* ─── barra superior ─── */
-    .top {
+    /* decoración roja del fondo, como en las publicaciones */
+    .deco {
       position: fixed;
-      top: 0;
+      z-index: 1;
+      pointer-events: none
+    }
+
+    .deco.br {
+      right: -4px;
+      bottom: -4px;
+      width: min(42vw, 420px)
+    }
+
+    .deco.tl {
+      left: -4px;
+      top: -4px;
+      width: min(26vw, 240px);
+      transform: rotate(180deg);
+      opacity: .9
+    }
+
+    .deco path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .35, 1)
+    }
+
+    body.go .deco path {
+      stroke-dashoffset: 0
+    }
+
+    @media (max-width: 760px) {
+      .deco.br {
+        width: 30vw;
+        opacity: .55
+      }
+
+      .deco.tl {
+        width: 22vw;
+        opacity: .55
+      }
+    }
+
+    .bigword {
+      position: fixed;
       left: 0;
       right: 0;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: max(18px, env(safe-area-inset-top)) clamp(18px, 4vw, 40px) 0;
+      top: 50%;
+      z-index: 1;
+      text-align: center;
+      pointer-events: none;
+      font-weight: 900;
+      font-size: min(34vw, 380px);
+      letter-spacing: -.05em;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, .07);
+      transform: translateY(-50%);
+      white-space: nowrap;
     }
 
-    .top a.logo img {
-      height: 26px;
-      display: block;
-      opacity: .92
-    }
-
-    .top .tag {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, .62);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .top .tag::before {
-      content: "";
-      width: 22px;
-      height: 2px;
-      background: var(--wine-lt);
-      border-radius: 2px
-    }
-
-    /* ─── escena 3D ─── */
     .stage {
       position: relative;
       z-index: 2;
@@ -131,14 +333,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 26px;
-      perspective: 1400px;
-      padding-top: 30px;
+      gap: 22px;
+      perspective: 1500px;
     }
 
     .float {
       transform-style: preserve-3d;
-      animation: float 6s ease-in-out infinite;
+      animation: float 6s ease-in-out infinite
     }
 
     @keyframes float {
@@ -159,113 +360,49 @@
       height: var(--ch);
       transform-style: preserve-3d;
       cursor: pointer;
-      will-change: transform;
       outline: none;
+      opacity: 0;
+      will-change: transform;
     }
 
-    .card.intro {
-      animation: intro 1.8s cubic-bezier(.16, 1, .3, 1) both
+    body.go .card.intro {
+      animation: intro 1.9s cubic-bezier(.16, 1, .3, 1) both
     }
 
     @keyframes intro {
       0% {
-        transform: translateZ(-900px) rotateY(-200deg) rotateX(25deg);
+        transform: translateZ(-1200px) rotateY(-220deg) rotateX(30deg);
         opacity: 0
       }
 
-      30% {
+      25% {
         opacity: 1
       }
 
       100% {
-        transform: none
+        transform: none;
+        opacity: 1
       }
     }
 
-    /* grosor: láminas apiladas */
+    .card.ready {
+      opacity: 1
+    }
+
     .slice {
       position: absolute;
       inset: 0;
-      border-radius: 26px;
-      background: linear-gradient(135deg, #3a120d, var(--wine-3) 45%, #2a0c08);
+      border-radius: 6px;
+      background: linear-gradient(135deg, #2a0906, #7d150f 50%, #2a0906)
     }
 
     .face {
       position: absolute;
       inset: 0;
-      border-radius: 26px;
+      border-radius: 6px;
       transform-style: preserve-3d;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-    }
-
-    .face .bg {
-      position: absolute;
-      inset: 0;
-      border-radius: 26px;
-      overflow: hidden;
-      background:
-        radial-gradient(120% 70% at 50% 108%, rgba(192, 71, 58, .55), transparent 60%),
-        radial-gradient(80% 50% at 90% -5%, rgba(123, 36, 27, .55), transparent 65%),
-        linear-gradient(165deg, #0e2a4b 0%, var(--navy) 55%, #030e1c 100%);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 1px 0 rgba(255, 255, 255, .18);
-    }
-
-    .face .bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(180deg, #000, transparent 70%);
-      -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
-    }
-
-    /* brillo que sigue la inclinación */
-    .face .shine {
-      position: absolute;
-      inset: 0;
-      border-radius: 26px;
-      pointer-events: none;
-      background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 255, 255, .22), transparent 45%);
-      mix-blend-mode: soft-light;
-      transform: translateZ(1px);
-    }
-
-    .face .frame {
-      position: absolute;
-      inset: 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(243, 201, 122, .28);
-      transform: translateZ(10px);
-      pointer-events: none;
-    }
-
-    .face .frame::before,
-    .face .frame::after {
-      content: "";
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border: 2px solid var(--wine-lt);
-    }
-
-    .face .frame::before {
-      top: -2px;
-      left: -2px;
-      border-right: 0;
-      border-bottom: 0;
-      border-top-left-radius: 18px
-    }
-
-    .face .frame::after {
-      bottom: -2px;
-      right: -2px;
-      border-left: 0;
-      border-top: 0;
-      border-bottom-right-radius: 18px
     }
 
     .front {
@@ -276,160 +413,335 @@
       transform: rotateY(180deg) translateZ(calc(var(--depth) / 2))
     }
 
-    /* capas con profundidad real */
-    .layer {
+    .face .bg {
       position: absolute;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .f-logo {
-      top: 9%;
-      transform: translateZ(55px)
-    }
-
-    .f-logo img {
-      width: 62%;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55))
-    }
-
-    .f-sparkler {
       inset: 0;
-      transform: translateZ(30px)
+      border-radius: 6px;
+      overflow: hidden;
+      background:
+        radial-gradient(60% 40% at 72% 30%, rgba(255, 196, 120, .16), transparent 70%),
+        radial-gradient(70% 50% at 50% 100%, rgba(216, 38, 28, .22), transparent 70%),
+        linear-gradient(170deg, #26272b 0%, #141518 50%, #0a0a0c 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
     }
 
-    #sparkler {
+    .face .bg canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%
     }
 
-    .f-title {
-      top: 27%;
-      transform: translateZ(95px);
-      flex-direction: column;
-      align-items: center;
+    .face .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0, 0, 0, .55));
+    }
+
+    .shine {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 255, 255, .2), transparent 45%);
+      mix-blend-mode: soft-light;
+      transform: translateZ(1px);
+    }
+
+    .el {
+      position: absolute;
+      pointer-events: none;
+      transform-style: preserve-3d
+    }
+
+    /* recuadro blanco del logo */
+    .logo-box {
+      left: 4%;
+      top: 0;
+      width: 44%;
+      background: #fff;
+      border-radius: 0 0 calc(var(--u)*9) 0;
+      padding: calc(var(--u)*6) calc(var(--u)*5) calc(var(--u)*5.5) calc(var(--u)*6);
+      transform: translateZ(40px);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, .45);
+    }
+
+    .logo-box::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 6%;
+      width: calc(var(--u)*1.8);
+      background: var(--red-hi)
+    }
+
+    .logo-box img {
+      width: 100%;
+      display: block
+    }
+
+    .logo-box small {
+      display: block;
+      margin-top: calc(var(--u)*2);
+      color: #222;
+      font-weight: 600;
+      font-size: calc(var(--u)*2.5);
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      text-align: center
+    }
+
+    .tick {
+      right: 14%;
+      top: 0;
+      width: calc(var(--u)*3.6);
+      height: calc(var(--u)*7);
+      background: var(--red-hi);
+      transform: translateZ(25px)
+    }
+
+    .season {
+      right: 6%;
+      top: 9.5%;
+      text-align: left;
+      transform: translateZ(70px);
+      line-height: .9
+    }
+
+    .season b {
+      display: block;
+      font-weight: 900;
+      font-size: calc(var(--u)*13);
+      letter-spacing: -.03em;
+      text-shadow: 0 10px 20px rgba(0, 0, 0, .5)
+    }
+
+    .season span {
+      display: block;
+      font-weight: 800;
+      font-size: calc(var(--u)*5.4);
+      letter-spacing: .02em
+    }
+
+    .script-wrap {
+      left: 0;
+      right: 0;
+      top: 31%;
       text-align: center;
+      transform: translateZ(100px)
     }
 
     .script {
       font-family: 'Great Vibes', cursive;
       font-weight: 400;
-      line-height: .9;
+      line-height: .86;
+      font-size: calc(var(--u)*25);
       color: #fff;
-      font-size: calc(var(--cw) * .27);
-      text-shadow:
-        0 0 6px rgba(255, 255, 255, .85),
-        0 0 22px rgba(255, 244, 220, .55),
-        0 0 48px rgba(243, 201, 122, .35),
-        0 14px 22px rgba(0, 0, 0, .55);
-      animation: glow 3.2s ease-in-out infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, .9), 0 0 22px rgba(255, 240, 210, .55), 0 0 50px rgba(242, 199, 124, .35), 0 16px 24px rgba(0, 0, 0, .6);
     }
 
     .script.l2 {
-      margin-left: 8%
+      display: block;
+      padding-left: 10%
     }
 
-    @keyframes glow {
-
-      0%,
-      100% {
-        filter: brightness(1)
-      }
-
-      50% {
-        filter: brightness(1.18)
-      }
+    .spark-l {
+      inset: 0;
+      transform: translateZ(55px)
     }
 
-    .f-year {
-      bottom: 8%;
-      transform: translateZ(40px);
-      align-items: center;
-      gap: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: calc(var(--cw) * .032);
+    .spark-l canvas {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .f-text {
+      left: 7%;
+      right: 40%;
+      bottom: 14%;
+      transform: translateZ(60px)
+    }
+
+    .f-text p {
+      font-weight: 700;
+      font-size: calc(var(--u)*4.9);
+      line-height: 1.18;
+      letter-spacing: -.01em;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, .6)
+    }
+
+    .f-text i {
+      display: block;
+      width: calc(var(--u)*24);
+      height: calc(var(--u)*1.6);
+      background: var(--red-hi);
+      margin-top: calc(var(--u)*3.4)
+    }
+
+    .bracket {
+      right: -1px;
+      bottom: -1px;
+      width: 46%;
+      transform: translateZ(30px)
+    }
+
+    .bracket svg {
+      width: 100%;
+      display: block;
+      overflow: visible
+    }
+
+    .f-foot {
+      left: 7%;
+      bottom: 5%;
+      transform: translateZ(35px);
+      font-size: calc(var(--u)*2.6);
       letter-spacing: .3em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, .7);
-    }
-
-    .f-year i {
-      width: 26px;
-      height: 1px;
-      background: rgba(243, 201, 122, .6)
+      color: rgba(255, 255, 255, .55);
+      font-weight: 600
     }
 
     /* reverso */
-    .b-content {
-      position: absolute;
-      inset: 11% 10%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      transform-style: preserve-3d;
-    }
-
-    .b-mini {
-      transform: translateZ(40px);
-      width: 38%;
-      margin-bottom: 7%;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .5))
-    }
-
-    .b-head {
-      transform: translateZ(70px);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
+    .b-out {
+      left: 6%;
+      top: 13%;
+      transform: translateZ(80px);
+      font-weight: 400;
+      font-size: calc(var(--u)*15.5);
+      line-height: .9;
       letter-spacing: -.02em;
-      line-height: 1.12;
-      font-size: calc(var(--cw) * .072);
-      text-shadow: 0 10px 20px rgba(0, 0, 0, .5);
+      color: transparent;
+      -webkit-text-stroke: max(1.2px, calc(var(--u)*.38)) #fff;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55));
     }
 
-    .b-head em {
+    .b-solid {
+      left: 6.5%;
+      top: 27%;
+      transform: translateZ(95px);
+      font-weight: 800;
+      font-size: calc(var(--u)*8.4);
+      letter-spacing: -.02em;
+      line-height: 1;
+      text-shadow: 0 10px 20px rgba(0, 0, 0, .55);
+    }
+
+    .b-solid em {
       font-style: normal;
-      color: var(--gold)
+      color: var(--red-hi)
     }
 
-    .b-rule {
-      transform: translateZ(45px);
-      width: 54px;
-      height: 3px;
-      border-radius: 3px;
-      background: var(--wine-lt);
-      margin: 7% 0;
-      box-shadow: 0 0 16px rgba(192, 71, 58, .8)
+    .b-msg {
+      left: 6.5%;
+      right: 10%;
+      top: 41%;
+      transform: translateZ(60px);
+      display: flex;
+      gap: calc(var(--u)*3.5);
+      align-items: flex-start;
     }
 
-    .b-body {
-      transform: translateZ(50px);
+    .b-msg svg {
+      flex: none;
+      width: calc(var(--u)*5);
+      margin-top: calc(var(--u)*1.2)
+    }
+
+    .b-msg p {
       font-weight: 300;
-      font-size: calc(var(--cw) * .043);
-      line-height: 1.55;
-      color: rgba(255, 255, 255, .85);
-      text-wrap: balance;
+      font-size: calc(var(--u)*4.4);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, .9);
     }
 
-    .b-cta {
-      transform: translateZ(85px);
-      margin-top: 8%;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .b-msg p b {
+      font-weight: 700;
+      color: #fff
+    }
+
+    .b-pill {
+      left: 6%;
+      bottom: 7%;
+      width: 70%;
+      background: #fff;
+      color: #141414;
+      border-radius: calc(var(--u)*6) calc(var(--u)*6) calc(var(--u)*6) 0;
+      padding: calc(var(--u)*5) calc(var(--u)*17) calc(var(--u)*5) calc(var(--u)*6);
+      transform: translateZ(70px);
+      box-shadow: 0 20px 34px rgba(0, 0, 0, .5);
+    }
+
+    .b-pill small {
+      display: block;
+      font-weight: 700;
+      font-size: calc(var(--u)*3.4);
+      color: #222
+    }
+
+    .b-pill strong {
+      display: block;
+      margin-top: calc(var(--u)*1);
       font-weight: 800;
-      font-size: calc(var(--cw) * .066);
+      font-size: calc(var(--u)*6.4);
+      line-height: 1.05;
       letter-spacing: -.02em;
+    }
+
+    .b-pill strong em {
+      font-style: normal;
+      color: var(--red-hi)
+    }
+
+    .ring {
+      right: 3%;
+      bottom: 11%;
+      width: 36%;
+      aspect-ratio: 1;
+      transform: translateZ(110px);
+    }
+
+    .ring svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible
+    }
+
+    .ring .yr {
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3a3b40, #121316 70%);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 26px rgba(0, 0, 0, .5);
+    }
+
+    .ring .yr b {
+      font-weight: 900;
+      font-size: calc(var(--u)*9.4);
+      letter-spacing: -.04em;
       background: linear-gradient(90deg, #fff, var(--gold), #fff);
       background-size: 200% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: sheen 4s linear infinite;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55));
+      animation: sheen 3.5s linear infinite;
+    }
+
+    .ring .spin {
+      animation: spin 12s linear infinite;
+      transform-origin: 50% 50%
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
     }
 
     @keyframes sheen {
@@ -438,17 +750,49 @@
       }
     }
 
-    /* sombra en el piso */
+    .b-logo {
+      left: 6.5%;
+      top: 6%;
+      width: 24%;
+      transform: translateZ(45px)
+    }
+
+    .b-logo img {
+      width: 100%;
+      display: block
+    }
+
+    /* entrada escalonada de capas */
+    .card .el {
+      opacity: 0
+    }
+
+    body.go .card .el {
+      animation: pop .9s cubic-bezier(.16, 1, .3, 1) forwards;
+      animation-delay: calc(1.1s + var(--d, 0) * .09s)
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        translate: 0 24px
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0
+      }
+    }
+
     .floor {
       position: absolute;
       left: 50%;
-      bottom: calc(50% - var(--ch) / 2 - 46px);
-      width: calc(var(--cw) * .9);
+      top: calc(50% + var(--ch) / 2 + 2px);
+      width: calc(var(--cw) * .95);
       height: 40px;
-      transform: translateX(-50%);
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), transparent 70%);
-      filter: blur(6px);
-      z-index: 1;
+      transform: translate(-50%, -12px);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, .7), transparent 70%);
+      filter: blur(8px);
       pointer-events: none;
     }
 
@@ -458,14 +802,18 @@
       z-index: 3;
       display: flex;
       gap: 10px;
-      align-items: center
+      opacity: 0;
+      transition: opacity .6s 2.4s
+    }
+
+    body.go .actions {
+      opacity: 1
     }
 
     .btn {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
+      font-family: inherit;
+      font-weight: 600;
       font-size: 13px;
-      letter-spacing: .02em;
       border: 0;
       cursor: pointer;
       border-radius: 999px;
@@ -474,25 +822,20 @@
       align-items: center;
       gap: 8px;
       color: #fff;
-      background: var(--wine);
-      box-shadow: 0 10px 24px rgba(123, 36, 27, .45), inset 0 1px 0 rgba(255, 255, 255, .2);
-      transition: transform .2s, background .2s;
-      text-decoration: none;
+      background: var(--red-hi);
+      box-shadow: 0 10px 24px rgba(216, 38, 28, .4);
+      transition: transform .2s, filter .2s;
     }
 
     .btn:hover {
-      background: var(--wine-2);
-      transform: translateY(-2px)
+      transform: translateY(-2px);
+      filter: brightness(1.08)
     }
 
     .btn.ghost {
       background: rgba(255, 255, 255, .08);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
       backdrop-filter: blur(8px)
-    }
-
-    .btn.ghost:hover {
-      background: rgba(255, 255, 255, .14)
     }
 
     .btn svg {
@@ -500,34 +843,21 @@
       height: 16px
     }
 
-    .hint {
-      position: fixed;
-      bottom: max(14px, env(safe-area-inset-bottom));
-      left: 0;
-      right: 0;
-      text-align: center;
-      z-index: 3;
-      font-size: 12px;
-      padding: 0 16px;
-      color: rgba(255, 255, 255, .45);
-      letter-spacing: .04em;
-    }
-
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 54px;
+      bottom: 30px;
       transform: translate(-50%, 20px);
       opacity: 0;
       z-index: 6;
       background: #fff;
-      color: var(--navy);
+      color: #111;
       font-weight: 600;
       font-size: 13px;
       padding: 10px 16px;
       border-radius: 999px;
       transition: .3s;
-      pointer-events: none;
+      pointer-events: none
     }
 
     .toast.on {
@@ -535,68 +865,111 @@
       transform: translate(-50%, 0)
     }
 
-    @media (max-height: 640px) {
-      .top .tag {
-        display: none
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
 
       .float,
-      .card.intro,
-      .script,
-      .b-cta {
+      body.go .card.intro,
+      .ring .spin,
+      .ring .yr b {
         animation: none !important
+      }
+
+      body.go .card .el {
+        animation-duration: .01s !important;
+        animation-delay: 0s !important
       }
     }
   </style>
 </head>
 
 <body>
-  <canvas id="fx" aria-hidden="true"></canvas>
-  <div class="grid" aria-hidden="true"></div>
+  <!-- PRELOADER -->
+  <div id="pre" aria-hidden="true">
+    <div class="pnl l red"></div>
+    <div class="pnl r red"></div>
+    <div class="pnl l"></div>
+    <div class="pnl r"></div>
+    <svg class="ang" viewBox="0 0 300 300" fill="none">
+      <path d="M300 60 H130 L40 150 V300" stroke="#d8261c" stroke-width="26" stroke-linejoin="miter" />
+    </svg>
+    <svg class="ang2" viewBox="0 0 300 300" fill="none">
+      <path d="M300 90 H150 L80 160 V300" stroke="#d8261c" stroke-width="18" />
+    </svg>
+    <div class="core">
+      <div class="pre-logo"><img src="assets/logos/logo-haften-white.png" alt=""></div>
+      <div class="pre-track"><i id="preBar"></i></div>
+      <div class="pre-row">
+        <div class="pre-count" id="preCount">0</div>
+        <div class="pre-meta">Preparando<br><b>un mensaje especial</b></div>
+      </div>
+    </div>
+  </div>
 
-  <header class="top">
-    <a class="logo" href="/" aria-label="Ir al sitio de Haften"><img src="assets/logos/logo-haften-white.png" alt="Haften"></a>
-    <span class="tag">Temporada 2026</span>
-  </header>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="bigword" id="bigword" aria-hidden="true">GRACIAS</div>
+  <svg class="deco br" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+    <path d="M300 60 H130 L40 150 V300" stroke="#d8261c" stroke-width="24" />
+  </svg>
+  <svg class="deco tl" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+    <path d="M300 90 H150 L80 160 V300" stroke="#d8261c" stroke-width="16" />
+  </svg>
 
   <main class="stage">
-    <div class="floor" aria-hidden="true"></div>
     <div class="float">
       <div class="card intro" id="card" role="button" tabindex="0"
         aria-label="Tarjeta de felicitación de Haften. Toca para voltearla.">
-        <!-- láminas del grosor (se generan en JS) -->
 
         <section class="face front" aria-label="Frente: ¡Felices Fiestas!">
-          <div class="bg"></div>
-          <div class="layer f-sparkler"><canvas id="sparkler" aria-hidden="true"></canvas></div>
-          <div class="layer f-logo"><img src="assets/logos/logo-haften-white.png" alt="Haften"></div>
-          <div class="layer f-title">
-            <h1 class="script">¡Felices</h1>
-            <span class="script l2" aria-hidden="false">Fiestas!</span>
+          <div class="bg"><canvas id="bokehF"></canvas></div>
+          <div class="el spark-l" style="--d:4"><canvas id="sparkler"></canvas></div>
+          <div class="el logo-box" style="--d:0"><img src="assets/logos/logo-haften.png" alt="Haften"><small>HVAC · BMS · Energía</small></div>
+          <div class="el tick" style="--d:1"></div>
+          <div class="el season" style="--d:2"><b>2026</b><span>TEMPORADA</span></div>
+          <div class="el script-wrap" style="--d:3">
+            <h1 class="script">¡Felices <span class="script l2">Fiestas!</span></h1>
           </div>
-          <div class="layer f-year"><i></i>2026 · 2027<i></i></div>
-          <div class="frame"></div>
+          <div class="el f-text" style="--d:5">
+            <p>Este 2026 fue posible gracias a ustedes.</p><i></i>
+          </div>
+          <div class="el bracket" style="--d:6">
+            <svg viewBox="0 0 200 200" fill="none">
+              <path d="M200 30 H95 L28 97 V200" stroke="#d8261c" stroke-width="18" />
+            </svg>
+          </div>
+          <div class="el f-foot" style="--d:7">TOCA PARA LEER ›</div>
           <div class="shine"></div>
         </section>
 
         <section class="face back" aria-label="Reverso: mensaje de agradecimiento">
-          <div class="bg"></div>
-          <div class="b-content">
-            <img class="b-mini" src="assets/logos/logo-haften-white.png" alt="">
-            <p class="b-head">Este <em>2026</em> fue posible gracias a ustedes.</p>
-            <span class="b-rule"></span>
-            <p class="b-body">Gracias, clientes, proveedores y amigos, por su confianza y por formar parte de nuestro
-              camino.</p>
-            <p class="b-cta">¡Vamos por un gran 2027!</p>
+          <div class="bg"><canvas id="bokehB"></canvas></div>
+          <div class="el b-logo"><img src="assets/logos/logo-haften-white.png" alt=""></div>
+          <p class="el b-out">GRACIAS</p>
+          <p class="el b-solid">A <em>USTEDES</em></p>
+          <div class="el b-msg">
+            <svg viewBox="0 0 20 30" aria-hidden="true">
+              <path d="M2 2 L16 15 L2 28 L8 15 Z" fill="#d8261c" />
+            </svg>
+            <p>Gracias, <b>clientes, proveedores y amigos</b>, por su confianza y por formar parte de nuestro camino.</p>
           </div>
-          <div class="frame"></div>
+          <div class="el b-pill">
+            <small>Con cariño, el equipo Haften</small>
+            <strong>¡Vamos por un gran <em>2027</em>!</strong>
+          </div>
+          <div class="el ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g class="spin">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#d8261c" stroke-width="5.5"
+                  stroke-dasharray="210 80" stroke-linecap="round" />
+              </g>
+            </svg>
+            <div class="yr"><b>2027</b></div>
+          </div>
           <div class="shine"></div>
         </section>
       </div>
     </div>
+    <div class="floor" aria-hidden="true"></div>
 
     <div class="actions">
       <button class="btn" id="flipBtn" type="button">
@@ -619,184 +992,186 @@
       </button>
     </div>
   </main>
-
-  <p class="hint" id="hint">Mueve el cursor o inclina tu teléfono · toca la tarjeta para voltearla</p>
   <div class="toast" id="toast">Enlace copiado</div>
 
   <script>
     (() => {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const card = document.getElementById('card');
-      const flipBtn = document.getElementById('flipBtn');
-      const flipTxt = document.getElementById('flipTxt');
+      const $ = id => document.getElementById(id);
+      const card = $('card'), rnd = (a, b) => a + Math.random() * (b - a);
 
-      /* ── grosor de la tarjeta ── */
-      const DEPTH = 16, SLICES = 14;
-      for (let i = 0; i < SLICES; i++) {
-        const s = document.createElement('div');
-        s.className = 'slice';
-        const z = -DEPTH / 2 + (DEPTH * i) / (SLICES - 1);
-        s.style.transform = `translateZ(${z}px)`;
-        card.prepend(s);
+      /* ── PRELOADER: cuenta real de carga (fuentes + imágenes) con mínimo de 2.2 s ── */
+      const pre = $('pre'), preBar = $('preBar'), preCount = $('preCount');
+      let loaded = false, shown = 0;
+      const minTime = reduce ? 300 : 2200, tStart = performance.now();
+      Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        ...[...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))
+      ]).then(() => loaded = true);
+      setTimeout(() => loaded = true, 6000);
+      const tickPre = now => {
+        const tp = Math.min(1, (now - tStart) / minTime);
+        const target = loaded ? tp * 100 : Math.min(tp * 100, 88);
+        shown += (target - shown) * .12;
+        if (target - shown < .5) shown = target;
+        preBar.style.width = shown + '%';
+        preCount.textContent = Math.round(shown);
+        if (shown >= 100) return reveal();
+        requestAnimationFrame(tickPre);
+      };
+      requestAnimationFrame(tickPre);
+      function reveal() {
+        pre.classList.add('open');
+        setTimeout(() => {
+          document.body.classList.add('go');
+          card.style.opacity = '';
+          setTimeout(() => { card.classList.remove('intro'); card.classList.add('ready'); ready = true; burst(innerWidth / 2, innerHeight * .4, 110); }, reduce ? 0 : 1900);
+        }, 450);
+        setTimeout(() => pre.remove(), 1600);
       }
 
-      /* ── inclinación + volteo ── */
-      let flipped = false, tx = 0, ty = 0, cx = 0, cy = 0, rot = 0, rotTarget = 0, ready = false;
-      setTimeout(() => { card.classList.remove('intro'); ready = true; }, reduce ? 0 : 1800);
+      /* ── grosor ── */
+      const DEPTH = 18, SL = 14;
+      for (let i = 0; i < SL; i++) {
+        const s = document.createElement('div'); s.className = 'slice';
+        s.style.transform = `translateZ(${-DEPTH / 2 + DEPTH * i / (SL - 1)}px)`; card.prepend(s);
+      }
 
-      const setTarget = (nx, ny) => { tx = ny * -14; ty = nx * 18; };
-      addEventListener('pointermove', e => {
-        if (e.pointerType === 'touch') return;
-        setTarget(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
-      });
-      document.addEventListener('mouseleave', () => setTarget(0, 0));
-
-      const onTilt = e => {
+      /* ── inclinación y volteo ── */
+      let ready = false, flipped = false, tx = 0, ty = 0, cx = 0, cy = 0, rot = 0, rotT = 0;
+      const setT = (nx, ny) => { tx = ny * -14; ty = nx * 20; };
+      addEventListener('pointermove', e => { if (e.pointerType !== 'touch') setT(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); });
+      document.addEventListener('mouseleave', () => setT(0, 0));
+      addEventListener('deviceorientation', e => {
         if (e.gamma == null) return;
-        const g = Math.max(-30, Math.min(30, e.gamma)) / 30;
-        const b = Math.max(-30, Math.min(30, (e.beta || 45) - 45)) / 30;
-        setTarget(g, b);
-      };
-      addEventListener('deviceorientation', onTilt);
-
+        setT(Math.max(-1, Math.min(1, e.gamma / 28)), Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 28)));
+      });
+      const flipTxt = $('flipTxt');
       const flip = () => {
-        flipped = !flipped;
-        rotTarget += 180;
+        if (!ready) return;
+        flipped = !flipped; rotT += 180;
         flipTxt.textContent = flipped ? 'Ver portada' : 'Leer mensaje';
         burst(innerWidth / 2, innerHeight / 2, 60);
-        // iOS pide permiso para el giroscopio
-        if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function')
           DeviceOrientationEvent.requestPermission().catch(() => { });
-        }
       };
       card.addEventListener('click', flip);
       card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-      flipBtn.addEventListener('click', flip);
+      $('flipBtn').addEventListener('click', flip);
 
-      const shines = card.querySelectorAll('.shine');
-      let t0 = performance.now();
+      const shines = card.querySelectorAll('.shine'), bigword = $('bigword');
+      const t0 = performance.now();
       const loop = now => {
-        const k = reduce ? 1 : 0.08;
-        cx += (tx - cx) * k; cy += (ty - cy) * k;
-        rot += (rotTarget - rot) * (reduce ? 1 : 0.075);
-        const idle = reduce ? 0 : Math.sin((now - t0) / 1600) * 3;
+        const k = reduce ? 1 : .08;
+        cx += (tx - cx) * k; cy += (ty - cy) * k; rot += (rotT - rot) * (reduce ? 1 : .075);
+        const idle = reduce ? 0 : Math.sin((now - t0) / 1700) * 3;
         if (ready) card.style.transform = `rotateX(${cx}deg) rotateY(${cy + rot + idle}deg)`;
-        const sx = 50 + (cy + idle) * 2.2, sy = 30 - cx * 2.2;
-        shines.forEach(s => { s.style.setProperty('--sx', sx + '%'); s.style.setProperty('--sy', sy + '%'); });
+        const sx = 50 + (cy + idle) * 2.2 + '%', sy = 30 - cx * 2.2 + '%';
+        shines.forEach(s => { s.style.setProperty('--sx', sx); s.style.setProperty('--sy', sy); });
+        bigword.style.transform = `translate(${-cy * 2.4}px, calc(-50% + ${cx * 2.4}px))`;
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);
 
       /* ── compartir ── */
-      const toast = document.getElementById('toast');
-      document.getElementById('shareBtn').addEventListener('click', async () => {
+      $('shareBtn').addEventListener('click', async () => {
         const data = { title: '¡Felices Fiestas! — Haften', text: 'Este 2026 fue posible gracias a ustedes. ¡Vamos por un gran 2027!', url: location.href };
         try {
           if (navigator.share) { await navigator.share(data); return; }
           await navigator.clipboard.writeText(location.href);
-          toast.textContent = 'Enlace copiado'; toast.classList.add('on');
-          setTimeout(() => toast.classList.remove('on'), 1800);
+          const t = $('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800);
         } catch (e) { }
       });
 
-      /* ── fondo: bokeh + confeti ── */
-      const fx = document.getElementById('fx'), c = fx.getContext('2d');
-      let W, H, DPR;
-      const resize = () => {
-        DPR = Math.min(2, devicePixelRatio || 1);
-        W = innerWidth; H = innerHeight;
-        fx.width = W * DPR; fx.height = H * DPR;
-        c.setTransform(DPR, 0, 0, DPR, 0, 0);
+      /* ── canvas helpers ── */
+      const fit = cv => {
+        const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect();
+        const w = cv.offsetWidth || r.width, h = cv.offsetHeight || r.height;
+        cv.width = w * d; cv.height = h * d; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+        return { c, w, h };
       };
-      resize(); addEventListener('resize', resize);
 
-      const rnd = (a, b) => a + Math.random() * (b - a);
-      const bokehCols = ['243,201,122', '255,255,255', '192,71,58', '255,226,170'];
-      const bokeh = Array.from({ length: Math.round(Math.min(46, innerWidth / 26)) }, () => ({
-        x: Math.random(), y: Math.random(), r: rnd(6, 42), a: rnd(.05, .22),
-        vx: rnd(-.00008, .00008), vy: rnd(-.00018, -.00004), ph: rnd(0, 6.28), col: bokehCols[(Math.random() * 4) | 0]
-      }));
-      const confCols = ['#ffffff', '#c0473a', '#7b241b', '#f3c97a', '#e9edf3'];
-      const newConf = (x, y, burstV) => ({
-        x: x ?? rnd(0, W), y: y ?? rnd(-H, -10), w: rnd(5, 9), h: rnd(9, 16),
-        vx: burstV ? rnd(-burstV, burstV) : rnd(-.4, .4), vy: burstV ? rnd(-burstV * 1.3, burstV * .3) : rnd(.6, 1.6),
-        rot: rnd(0, 6.28), vr: rnd(-.12, .12), tilt: rnd(0, 6.28), col: confCols[(Math.random() * 5) | 0], life: burstV ? 1 : null
+      /* fondo de página: bokeh cálido + confeti */
+      const fx = $('fx'); let F = fit(fx);
+      const warm = ['255,206,140', '255,236,200', '216,38,28', '255,180,90', '255,255,255'];
+      const mkB = () => ({ x: Math.random(), y: Math.random(), r: rnd(8, 60), a: rnd(.04, .2), vy: rnd(-.00016, -.00003), vx: rnd(-.00006, .00006), ph: rnd(0, 6.3), col: warm[(Math.random() * warm.length) | 0] });
+      const bokeh = Array.from({ length: Math.round(Math.min(50, innerWidth / 24)) }, mkB);
+      const confCols = ['#ffffff', '#d8261c', '#b32018', '#f2c77c', '#d9d9d9'];
+      const newConf = (x, y, v) => ({
+        x: x ?? rnd(0, F.w), y: y ?? rnd(-F.h, -10), w: rnd(5, 9), h: rnd(10, 17),
+        vx: v ? rnd(-v, v) : rnd(-.4, .4), vy: v ? rnd(-v * 1.3, v * .3) : rnd(.6, 1.5),
+        rot: rnd(0, 6.3), vr: rnd(-.12, .12), tilt: rnd(0, 6.3), col: confCols[(Math.random() * 5) | 0], life: v ? 1 : null
       });
-      const confetti = reduce ? [] : Array.from({ length: Math.round(Math.min(70, innerWidth / 14)) }, () => newConf(undefined, rnd(-H, H)));
-      const burst = (x, y, n) => { if (reduce) return; for (let i = 0; i < n; i++) confetti.push(newConf(x, y, 7)); };
+      const conf = reduce ? [] : Array.from({ length: Math.round(Math.min(60, innerWidth / 16)) }, () => newConf(undefined, rnd(-F.h, F.h)));
+      function burst(x, y, n) { if (!reduce) for (let i = 0; i < n; i++) conf.push(newConf(x, y, 7.5)); }
 
-      const drawBg = now => {
-        c.clearRect(0, 0, W, H);
+      const drawPage = now => {
+        const { c, w, h } = F; c.clearRect(0, 0, w, h);
         for (const b of bokeh) {
-          b.x += b.vx; b.y += b.vy;
-          if (b.y < -.1) { b.y = 1.1; b.x = Math.random(); }
-          const a = b.a * (0.7 + 0.3 * Math.sin(now / 1400 + b.ph));
-          const g = c.createRadialGradient(b.x * W, b.y * H, 0, b.x * W, b.y * H, b.r);
-          g.addColorStop(0, `rgba(${b.col},${a})`);
-          g.addColorStop(.7, `rgba(${b.col},${a * .6})`);
-          g.addColorStop(1, `rgba(${b.col},0)`);
-          c.fillStyle = g; c.beginPath(); c.arc(b.x * W, b.y * H, b.r, 0, 6.283); c.fill();
+          b.x += b.vx; b.y += b.vy; if (b.y < -.1) { b.y = 1.1; b.x = Math.random(); }
+          const a = b.a * (.7 + .3 * Math.sin(now / 1500 + b.ph)), X = b.x * w, Y = b.y * h;
+          const g = c.createRadialGradient(X, Y, 0, X, Y, b.r);
+          g.addColorStop(0, `rgba(${b.col},${a})`); g.addColorStop(.75, `rgba(${b.col},${a * .55})`); g.addColorStop(1, `rgba(${b.col},0)`);
+          c.fillStyle = g; c.beginPath(); c.arc(X, Y, b.r, 0, 6.283); c.fill();
         }
-        for (let i = confetti.length - 1; i >= 0; i--) {
-          const p = confetti[i];
+        for (let i = conf.length - 1; i >= 0; i--) {
+          const p = conf[i];
           if (p.life != null) { p.vy += .18; p.vx *= .985; p.life -= .006; }
           p.x += p.vx + Math.sin(now / 700 + p.tilt) * .3; p.y += p.vy; p.rot += p.vr; p.tilt += .05;
-          if (p.life != null && (p.life <= 0 || p.y > H + 20)) { confetti.splice(i, 1); continue; }
-          if (p.life == null && p.y > H + 20) Object.assign(p, newConf(), { y: -20 });
-          c.save(); c.translate(p.x, p.y); c.rotate(p.rot);
-          c.globalAlpha = p.life != null ? Math.min(1, p.life * 1.5) : .85;
-          c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2 * Math.cos(p.tilt), p.w, p.h * Math.cos(p.tilt));
-          c.restore();
+          if (p.life != null && (p.life <= 0 || p.y > h + 20)) { conf.splice(i, 1); continue; }
+          if (p.life == null && p.y > h + 20) Object.assign(p, newConf(), { y: -20 });
+          c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.globalAlpha = p.life != null ? Math.min(1, p.life * 1.5) : .85;
+          c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2 * Math.cos(p.tilt), p.w, p.h * Math.cos(p.tilt)); c.restore();
         }
       };
 
-      /* ── bengala en la tarjeta ── */
-      const sp = document.getElementById('sparkler'), s = sp.getContext('2d');
-      let SW, SH;
-      const sResize = () => {
-        const r = sp.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-        SW = card.offsetWidth; SH = card.offsetHeight;
-        sp.width = SW * d; sp.height = SH * d; s.setTransform(d, 0, 0, d, 0, 0);
-      };
-      sResize(); addEventListener('resize', sResize);
-      const sparks = [];
-      const drawSparkler = now => {
-        s.clearRect(0, 0, SW, SH);
-        const ox = SW * .5, oy = SH * .66, stickBot = SH * .97;
-        // varilla
-        s.strokeStyle = 'rgba(220,220,225,.75)'; s.lineWidth = 2.2; s.lineCap = 'round';
-        s.beginPath(); s.moveTo(ox, oy); s.lineTo(ox + SW * .015, stickBot); s.stroke();
-        // núcleo brillante
-        const flick = 0.85 + Math.random() * 0.3;
-        const g = s.createRadialGradient(ox, oy, 0, ox, oy, SW * .14 * flick);
-        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.15, 'rgba(255,236,190,.7)');
-        g.addColorStop(.5, 'rgba(243,201,122,.18)'); g.addColorStop(1, 'rgba(243,201,122,0)');
-        s.fillStyle = g; s.beginPath(); s.arc(ox, oy, SW * .14 * flick, 0, 6.283); s.fill();
-        // chispas
-        const n = reduce ? 0 : 7;
-        for (let i = 0; i < n; i++) {
-          const a = rnd(0, 6.283), v = rnd(1.2, 4.2);
-          sparks.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.5, 1), branch: Math.random() < .25 });
-        }
-        s.globalCompositeOperation = 'lighter';
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const p = sparks[i];
-          const px = p.x, py = p.y;
-          p.vy += .05; p.x += p.vx; p.y += p.vy; p.life -= .035;
-          if (p.life <= 0) {
-            if (p.branch) for (let k = 0; k < 3; k++) { const a = rnd(0, 6.283); sparks.push({ x: p.x, y: p.y, vx: Math.cos(a) * 1.4, vy: Math.sin(a) * 1.4, life: .35, branch: false }); }
-            sparks.splice(i, 1); continue;
+      /* bokeh dentro de la tarjeta (efecto foto desenfocada) */
+      const cards = ['bokehF', 'bokehB'].map(id => {
+        const cv = $(id); return { cv, ...fit(cv), dots: Array.from({ length: 26 }, () => ({ ...mkB(), r: rnd(6, 34), a: rnd(.06, .26) })) };
+      });
+      const drawCardBokeh = now => {
+        for (const k of cards) {
+          const { c, w, h } = k; c.clearRect(0, 0, w, h);
+          for (const b of k.dots) {
+            b.y += b.vy * .6; if (b.y < -.1) { b.y = 1.1; b.x = Math.random(); }
+            const a = b.a * (.65 + .35 * Math.sin(now / 1300 + b.ph)), X = b.x * w, Y = b.y * h;
+            const g = c.createRadialGradient(X, Y, 0, X, Y, b.r);
+            g.addColorStop(0, `rgba(${b.col},${a})`); g.addColorStop(.8, `rgba(${b.col},${a * .5})`); g.addColorStop(1, `rgba(${b.col},0)`);
+            c.fillStyle = g; c.beginPath(); c.arc(X, Y, b.r, 0, 6.283); c.fill();
           }
-          s.strokeStyle = `rgba(255,${200 + (p.life * 55) | 0},${120 + (p.life * 100) | 0},${p.life})`;
-          s.lineWidth = 1.3;
-          s.beginPath(); s.moveTo(px, py); s.lineTo(p.x, p.y); s.stroke();
         }
-        s.globalCompositeOperation = 'source-over';
       };
 
-      const frame = now => { drawBg(now); drawSparkler(now); requestAnimationFrame(frame); };
+      /* bengala */
+      const spCv = $('sparkler'); let S = fit(spCv); const sparks = [];
+      const drawSpark = () => {
+        const { c, w, h } = S; c.clearRect(0, 0, w, h);
+        const ox = w * .62, oy = h * .69;
+        c.strokeStyle = 'rgba(215,215,220,.7)'; c.lineWidth = 2; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox + w * .05, h * .99); c.stroke();
+        const f = .85 + Math.random() * .3, R = w * .13 * f;
+        const g = c.createRadialGradient(ox, oy, 0, ox, oy, R);
+        g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.15, 'rgba(255,232,180,.7)'); g.addColorStop(.5, 'rgba(242,199,124,.18)'); g.addColorStop(1, 'rgba(242,199,124,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(ox, oy, R, 0, 6.283); c.fill();
+        for (let i = 0; i < (reduce ? 0 : 7); i++) { const a = rnd(0, 6.283), v = rnd(1.2, 4.2); sparks.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.5, 1), br: Math.random() < .25 }); }
+        c.globalCompositeOperation = 'lighter';
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i], px = p.x, py = p.y;
+          p.vy += .05; p.x += p.vx; p.y += p.vy; p.life -= .035;
+          if (p.life <= 0) { if (p.br) for (let k = 0; k < 3; k++) { const a = rnd(0, 6.283); sparks.push({ x: p.x, y: p.y, vx: Math.cos(a) * 1.4, vy: Math.sin(a) * 1.4, life: .35 }); } sparks.splice(i, 1); continue; }
+          c.strokeStyle = `rgba(255,${200 + p.life * 55 | 0},${120 + p.life * 100 | 0},${p.life})`; c.lineWidth = 1.3;
+          c.beginPath(); c.moveTo(px, py); c.lineTo(p.x, p.y); c.stroke();
+        }
+        c.globalCompositeOperation = 'source-over';
+      };
+
+      addEventListener('resize', () => {
+        F = fit(fx); S = fit(spCv);
+        cards.forEach(k => Object.assign(k, fit(k.cv)));
+      });
+
+      const frame = now => { drawPage(now); drawCardBokeh(now); drawSpark(); requestAnimationFrame(frame); };
       requestAnimationFrame(frame);
-      if (!reduce) setTimeout(() => burst(innerWidth / 2, innerHeight * .45, 90), 1500);
     })();
   </script>
 </body>
