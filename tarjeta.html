@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lexend:wght@300;400;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Great+Vibes&family=Lexend:wght@300;400;600;700;800;900&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -162,7 +162,8 @@
     }
 
     .pre-count {
-      font-weight: 800;
+      font-family: 'Archivo Black', sans-serif;
+      font-weight: 400;
       font-size: 44px;
       line-height: 1;
       color: transparent;
@@ -315,9 +316,10 @@
       z-index: 1;
       text-align: center;
       pointer-events: none;
-      font-weight: 900;
-      font-size: min(34vw, 380px);
-      letter-spacing: -.05em;
+      font-family: 'Archivo Black', sans-serif;
+      font-weight: 400;
+      font-size: min(30vw, 340px);
+      letter-spacing: -.01em;
       line-height: 1;
       color: transparent;
       -webkit-text-stroke: 1.5px rgba(255, 255, 255, .07);
@@ -609,13 +611,24 @@
       left: 6%;
       top: 13%;
       transform: translateZ(80px);
+      font-family: 'Archivo Black', 'Lexend', sans-serif;
       font-weight: 400;
-      font-size: calc(var(--u)*15.5);
-      line-height: .9;
-      letter-spacing: -.02em;
-      color: transparent;
-      -webkit-text-stroke: max(1.2px, calc(var(--u)*.38)) #fff;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55));
+      font-size: calc(var(--u)*16.5);
+      line-height: .95;
+      letter-spacing: .01em;
+      color: #fff;
+      isolation: isolate;
+    }
+
+    /* copia roja sólida detrás: efecto de capa en 3D */
+    .b-out::before {
+      content: attr(data-t);
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: -1;
+      color: var(--red-hi);
+      transform: translate(calc(var(--u)*1), calc(var(--u)*1));
     }
 
     .b-solid {
@@ -944,7 +957,7 @@
         <section class="face back" aria-label="Reverso: mensaje de agradecimiento">
           <div class="bg"><canvas id="bokehB"></canvas></div>
           <div class="el b-logo"><img src="assets/logos/logo-haften-white.png" alt=""></div>
-          <p class="el b-out">GRACIAS</p>
+          <p class="el b-out" data-t="GRACIAS">GRACIAS</p>
           <p class="el b-solid">A <em>USTEDES</em></p>
           <div class="el b-msg">
             <svg viewBox="0 0 20 30" aria-hidden="true">
