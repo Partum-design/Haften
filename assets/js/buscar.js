@@ -77,7 +77,29 @@
   BRANDS.forEach(function (b) {
     IDX.push({ type: 'Marca', t: b.n, s: 'Ver marca y productos', u: '/marcas?q=' + encodeURIComponent(b.n), logo: b.f, h: norm(b.n + ' ' + b.k), cat: b.cat });
   });
-  CATS.forEach(function (c) { IDX.push({ type: 'Categoría', t: c[0], s: 'Marcas que la ofrecen', u: '/marcas?q=' + encodeURIComponent(c[2]), i: c[1], h: norm(c[0] + ' ' + c[2]) }); });
+  // líneas con página propia
+  var LINE = { humidificadores: '/humidificadores', deshumidificadores: '/deshumidificadores', calefactores: '/calefactores' };
+  CATS.forEach(function (c) {
+    var own = LINE[c[2]];
+    IDX.push({ type: 'Categoría', t: c[0], s: own ? 'Modelos, fichas y documentos' : 'Marcas que la ofrecen', u: own || '/marcas?q=' + encodeURIComponent(c[2]), i: c[1], h: norm(c[0] + ' ' + c[2]) });
+  });
+  /* ── MODELOS CON FICHA ── */
+  [
+    ['SKE', 'Humidificador eléctrico', 'humidificadores/ske', 'ske4 vapor electrico neptronic'],
+    ['SKS', 'Humidificador vapor-vapor', 'humidificadores/sks', 'sks4 vapor a vapor caldera neptronic'],
+    ['SKG', 'Humidificador a gas', 'humidificadores/skg', 'skg4 gas neptronic'],
+    ['SKH', 'Humidificador de alta presión', 'humidificadores/skh', 'skh4 adiabatico niebla neptronic'],
+    ['SKVF', 'Enfriador evaporativo', 'humidificadores/skvf', 'enfriamiento evaporativo neptronic'],
+    ['SKRO', 'Ósmosis inversa', 'humidificadores/skro', 'osmosis inversa tratamiento de agua neptronic'],
+    ['SKV', 'Humidificador evaporativo', 'humidificadores/skv', 'evaporativo ducto neptronic'],
+    ['SKD', 'Humidificador de vapor directo', 'humidificadores/skd', 'inyeccion directa multi-steam neptronic'],
+    ['SKR', 'Humidificador residencial', 'humidificadores/skr', 'residencial neptronic'],
+    ['MiniPAC', 'Deshumidificador desecante compacto', 'deshumidificadores/minipac', 'minipac mp-100 mp100 rotor desecante bry-air bry air'],
+    ['FLI', 'Deshumidificador para manejo de aire', 'deshumidificadores/fli', 'fli bry-air bry air manejadora'],
+    ['Calefactores eléctricos', 'Bobina abierta y elemento tubular', 'calefactores', 'calefactor ducto hec neptronic resistencia']
+  ].forEach(function (m) {
+    IDX.push({ type: 'Modelo', t: m[0], s: m[1], u: '/' + m[2], i: 'fa-solid fa-box-open', h: norm(m[0] + ' ' + m[1] + ' ' + m[3]) });
+  });
 
   function search(q) {
     q = norm(q).trim();
