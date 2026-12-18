@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <title>Humidificador Neptronic SKS · Vapor-Vapor — Haften</title>
+  <meta name="description" content="Humidificador Neptronic SKS — Humidificador vapor a vapor: genera vapor limpio a partir del vapor de caldera.">
+  <link rel="canonical" href="https://haften.com.mx/humidificadores/sks">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Humidificador Neptronic SKS · Vapor-Vapor — Haften">
+  <meta property="og:description" content="Humidificador Neptronic SKS — Humidificador vapor a vapor: genera vapor limpio a partir del vapor de caldera.">
+  <meta property="og:url" content="https://haften.com.mx/humidificadores/sks">
+  <meta property="og:image" content="https://haften.com.mx/assets/productos/img/sks.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── TOKENS — LIGHT THEME ── */
+    :root {
+      --ac: #7B241B;
+      --ac-dark: #5F1B14;
+      --ac-rgb: 123, 36, 27;
+      --bg: #f4f5f7;
+      --bg2: #ffffff;
+      --bg3: #e6edf5;
+      --lt: #f4f5f7;
+      --lt2: #e0eaf3;
+      --white: #fff;
+      --text-1: #0d1f2d;
+      --text-2: #4a5767;
+      --text-3: #7a9eb5;
+      --ink: #ffffff;
+      --ink2: #e6f2f8;
+      --ink3: #cce4f0;
+      --border-d: rgba(var(--ac-rgb), .15);
+      --border-l: rgba(5, 22, 42, .1);
+      --nav-h: 88px;
+      --r: 14px;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      overflow-x: hidden;
+      cursor: none
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    ul {
+      list-style: none
+    }
+
+    /* ── CURSOR ── */
+    .cur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ac);
+      transform: translate(-50%, -50%);
+      transition: width .2s, height .2s
+    }
+
+    .cur-r {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9998;
+      pointer-events: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(var(--ac-rgb), .3);
+      transform: translate(-50%, -50%);
+      transition: left .08s, top .08s
+    }
+
+    @media(hover:none) {
+
+      .cur,
+      .cur-r {
+        display: none
+      }
+
+      body {
+        cursor: auto
+      }
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .5s, visibility .5s
+    }
+
+    #loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none
+    }
+
+    .loader-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid rgba(var(--ac-rgb), .15);
+      border-top-color: var(--ac);
+      animation: spin .8s linear infinite
+    }
+
+    .loader-txt {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-1);
+      letter-spacing: .08em;
+      margin-top: 12px
+    }
+
+    .loader-txt em {
+      color: var(--ac);
+      font-style: normal
+    }
+
+    .loader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* ════════════ NAVBAR ════════════ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 5vw;
+      gap: 24px;
+      background: rgba(5, 22, 42, .7);
+      backdrop-filter: blur(32px) saturate(1.8);
+      -webkit-backdrop-filter: blur(32px) saturate(1.8);
+      border-bottom: 1px solid rgba(255, 255, 255, .05);
+      transition: background .3s, box-shadow .3s;
+    }
+
+    #navbar.scrolled {
+      background: rgba(5, 22, 42, .95);
+      box-shadow: 0 4px 40px rgba(0, 0, 0, .5)
+    }
+
+    .n-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0
+    }
+
+    .n-logo img {
+      height: 36px;
+      object-fit: contain
+    }
+
+    .n-logo-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -.01em
+    }
+
+    .n-logo-text em {
+      color: var(--ac);
+      font-style: normal
+    }
+
+    .n-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      justify-content: center
+    }
+
+    .n-link {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .5);
+      padding: 8px 13px;
+      border-radius: 8px;
+      position: relative;
+      transition: color .2s, background .2s;
+      white-space: nowrap
+    }
+
+    .n-link::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 14px;
+      height: 2px;
+      background: var(--ac);
+      border-radius: 1px;
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1)
+    }
+
+    .n-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .n-link.active {
+      color: var(--ac)
+    }
+
+    .n-link:hover::after,
+    .n-link.active::after {
+      transform: translateX(-50%) scaleX(1)
+    }
+
+    .n-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--ac);
+      padding: 10px 22px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(var(--ac-rgb), .35)
+    }
+
+    .n-cta:hover {
+      background: var(--ac-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(var(--ac-rgb), .45)
+    }
+
+    .n-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0
+    }
+
+    .n-tool-btn {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, .1);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .45);
+      font-size: .85rem;
+      position: relative;
+      transition: .2s
+    }
+
+    .n-tool-btn:hover {
+      border-color: var(--ac);
+      color: var(--ac)
+    }
+
+    /* panels */
+    .tool-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: #071c33;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 14px;
+      padding: 18px;
+      min-width: 220px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 600
+    }
+
+    .tool-panel.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    .tp-label {
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 12px
+    }
+
+
+
+
+
+
+
+
+    .a11y-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      gap: 8px
+    }
+
+    .a11y-row:last-child {
+      border-bottom: none
+    }
+
+    .a11y-lbl {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text-2)
+    }
+
+    .a11y-fs {
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .a11y-fs button {
+      background: rgba(var(--ac-rgb), .1);
+      border: 1px solid rgba(var(--ac-rgb), .2);
+      color: var(--ac);
+      font-size: .72rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      cursor: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s
+    }
+
+    .a11y-fs .fs-val {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--text-2);
+      min-width: 22px;
+      text-align: center
+    }
+
+    .a11y-toggle {
+      position: relative;
+      width: 38px;
+      height: 20px;
+      flex-shrink: 0;
+      cursor: none
+    }
+
+    .a11y-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0
+    }
+
+    .a11y-slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 20px;
+      transition: .2s
+    }
+
+    .a11y-slider::before {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-3);
+      transition: .2s
+    }
+
+    .a11y-toggle input:checked+.a11y-slider {
+      background: var(--ac)
+    }
+
+    .a11y-toggle input:checked+.a11y-slider::before {
+      left: 20px;
+      background: #fff
+    }
+
+    /* hamburger */
+    .n-ham {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, .1);
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      cursor: none;
+      flex-shrink: 0;
+      transition: .2s
+    }
+
+    .n-ham:hover {
+      border-color: var(--ac)
+    }
+
+    .n-ham span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, .7);
+      transition: .3s;
+      transform-origin: center
+    }
+
+    .n-ham.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg)
+    }
+
+    .n-ham.open span:nth-child(2) {
+      opacity: 0
+    }
+
+    .n-ham.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg)
+    }
+
+    /* ════════════ HERO PAGE ════════════ */
+    .page-hero {
+      position: relative;
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 80px;
+      overflow: hidden;
+      text-align: center;
+      background: #05162a;
+    }
+
+    .page-hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+      background-size: 72px 72px
+    }
+
+    .page-hero-glow {
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(192, 71, 58, .07) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    #phCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      opacity: .4
+    }
+
+    .page-hero-inner {
+      position: relative;
+      z-index: 5;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 5vw
+    }
+
+    .page-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--ac);
+      /* ← Actualizado */
+      border: 1px solid rgba(var(--ac-rgb), .2);
+      /* ← Actualizado */
+      padding: 7px 20px;
+      border-radius: 40px;
+      margin-bottom: 36px;
+      background: rgba(var(--ac-rgb), .05);
+      /* ← Actualizado */
+      backdrop-filter: blur(10px);
+    }
+
+    .ph-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ac);
+      /* ← Actualizado */
+      animation: pdot 2s ease infinite;
+    }
+
+
+
+    .page-hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      line-height: .9;
+      letter-spacing: -.04em;
+      color: #fff;
+      margin-bottom: 24px
+    }
+
+    .page-hero h1 span {
+      /* Sustituimos el #00c8e8 por var(--ac) y el rgba estático por rgba(var(--ac-rgb)) */
+      background: linear-gradient(120deg, #fff 0%, var(--ac) 55%, rgba(var(--ac-rgb), .5) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+
+    .page-hero p {
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, .42);
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto 40px
+    }
+
+    .page-hero-rule {
+      width: 44px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ac), transparent);
+      /* ← Actualizado */
+      border-radius: 1px;
+      margin: 0 auto 36px;
+    }
+
+    /* ════════════ FILTER BAR ════════════ */
+    .filter-bar {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 200;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(5, 22, 42, .08);
+      padding: 14px 5vw;
+    }
+
+    .filter-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .filter-search {
+      flex: 1;
+      min-width: 200px;
+      max-width: 340px;
+      position: relative
+    }
+
+    .filter-search i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      font-size: .85rem
+    }
+
+    .filter-search input {
+      width: 100%;
+      background: #f6f7f9;
+      border: 1px solid rgba(5, 22, 42, .12);
+      border-radius: 10px;
+      padding: 9px 14px 9px 38px;
+      font-family: 'Outfit', sans-serif;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--text-1);
+      outline: none;
+      transition: .2s;
+      cursor: none
+    }
+
+    .filter-search input::placeholder {
+      color: var(--text-3)
+    }
+
+    .filter-search input:focus {
+      border-color: rgba(var(--ac-rgb), .4);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(var(--ac-rgb), .08)
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .f-tab {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(5, 22, 42, .12);
+      color: rgba(5, 22, 42, .4);
+      background: none;
+      cursor: none;
+      transition: .2s;
+      white-space: nowrap
+    }
+
+    .f-tab:hover {
+      color: var(--text-1);
+      border-color: rgba(5, 22, 42, .25);
+      background: rgba(5, 22, 42, .04)
+    }
+
+    .f-tab.active {
+      color: var(--ac);
+      border-color: rgba(var(--ac-rgb), .35);
+      background: rgba(var(--ac-rgb), .07)
+    }
+
+    .filter-count {
+      margin-left: auto;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--text-3);
+      white-space: nowrap
+    }
+
+    /* ════════════ CATALOG SECTION ════════════ */
+    .catalog-sec {
+      padding: 72px 0 104px
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 5vw
+    }
+
+    /* HAFTEN FEATURED */
+    .haften-feature {
+      position: relative;
+      background: linear-gradient(135deg, #fff 0%, #f0f7fb 100%);
+      border: 1px solid rgba(var(--ac-rgb), .18);
+      border-radius: 20px;
+      padding: 52px 56px;
+      margin-bottom: 72px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(123, 36, 27, .08);
+    }
+
+    .haften-feature::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(var(--ac-rgb), .06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .haften-feature-badge {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      background: linear-gradient(135deg, var(--ac), var(--ac-dark));
+      color: #fff;
+      font-size: .6rem;
+      font-weight: 900;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 40px;
+    }
+
+    .haften-feature-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--ac);
+      margin-bottom: 10px
+    }
+
+    .haften-feature-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      color: var(--text-1);
+      line-height: 1.05;
+      letter-spacing: -.025em;
+      margin-bottom: 12px
+    }
+
+    .haften-feature-title span {
+      color: var(--ac)
+    }
+
+    .haften-feature-desc {
+      font-size: .92rem;
+      color: var(--text-2);
+      line-height: 1.75;
+      max-width: 540px;
+      margin-bottom: 32px
+    }
+
+    .haften-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px
+    }
+
+    .haf-card {
+      background: #fff;
+      border: 1px solid rgba(var(--ac-rgb), .12);
+      border-radius: 14px;
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+    }
+
+    .haf-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(var(--ac-rgb), .04), transparent);
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .haf-card:hover {
+      border-color: rgba(var(--ac-rgb), .35);
+      background: #f5fbfd;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(var(--ac-rgb), .12)
+    }
+
+    .haf-card:hover::after {
+      opacity: 1
+    }
+
+    .haf-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(var(--ac-rgb), .12), rgba(var(--ac-rgb), .06));
+      border: 1px solid rgba(var(--ac-rgb), .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ac);
+      font-size: 1rem;
+      flex-shrink: 0
+    }
+
+    .haf-card-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 800;
+      color: var(--text-1);
+      letter-spacing: -.01em;
+      line-height: 1.2
+    }
+
+    .haf-card-size {
+      font-size: .68rem;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-top: 2px
+    }
+
+    .haf-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ac);
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(var(--ac-rgb), .08);
+      border: 1px solid rgba(var(--ac-rgb), .18);
+      transition: .2s;
+      align-self: flex-start
+    }
+
+    .haf-card-btn:hover {
+      background: rgba(var(--ac-rgb), .18);
+      border-color: rgba(var(--ac-rgb), .35)
+    }
+
+    /* SECTION DIVIDER */
+    .sec-divider {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      margin-top: 8px
+    }
+
+    .sec-divider-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(5, 22, 42, .1)
+    }
+
+    .sec-divider-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      white-space: nowrap
+    }
+
+    .sec-divider-label i {
+      color: var(--text-3);
+      font-size: .55rem
+    }
+
+    /* COLLABORATORS GRID */
+    .collab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px
+    }
+
+    .cat-card {
+      background: #fff;
+      border: 1px solid rgba(5, 22, 42, .09);
+      border-radius: 16px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color .25s, background .25s, transform .25s, box-shadow .25s;
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ac), transparent);
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .cat-card:hover {
+      border-color: rgba(var(--ac-rgb), .25);
+      background: #f8fbfd;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(123, 36, 27, .1)
+    }
+
+    .cat-card:hover::before {
+      opacity: .8
+    }
+
+    .cat-card.hidden {
+      display: none
+    }
+
+    /* brand logo area */
+    .cat-logo-area {
+      background: #f6f7f9;
+      border: 1px solid rgba(5, 22, 42, .08);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+    }
+
+    .cat-logo-area img {
+      max-height: 44px;
+      max-width: 100%;
+      object-fit: contain;
+      filter: none;
+      opacity: .8;
+      transition: opacity .2s
+    }
+
+    .cat-card:hover .cat-logo-area img {
+      opacity: 1
+    }
+
+    .cat-fallback-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: rgba(5, 22, 42, .4);
+      letter-spacing: -.01em;
+      text-align: center
+    }
+
+    /* card body */
+    .cat-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1
+    }
+
+    .cat-brand-label {
+      font-size: .6rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text-3)
+    }
+
+    .cat-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-1);
+      line-height: 1.2;
+      letter-spacing: -.01em
+    }
+
+    .cat-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 4px
+    }
+
+    .cat-tag {
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: rgba(5, 22, 42, .05);
+      border: 1px solid rgba(5, 22, 42, .1);
+      color: var(--text-3)
+    }
+
+    .cat-tag.hi {
+      background: rgba(var(--ac-rgb), .08);
+      border-color: rgba(var(--ac-rgb), .2);
+      color: var(--ac)
+    }
+
+    /* card footer */
+    .cat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(5, 22, 42, .07)
+    }
+
+    .cat-size {
+      font-size: .67rem;
+      font-weight: 600;
+      color: var(--text-3)
+    }
+
+    .cat-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--ac);
+      padding: 9px 18px;
+      border-radius: 9px;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 14px rgba(var(--ac-rgb), .3);
+      flex-shrink: 0
+    }
+
+    .cat-dl-btn:hover {
+      background: var(--ac-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 7px 20px rgba(var(--ac-rgb), .35)
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      display: none
+    }
+
+    .empty-state.show {
+      display: block
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      color: var(--text-3);
+      margin-bottom: 16px;
+      opacity: .4
+    }
+
+    .empty-state p {
+      color: var(--text-2);
+      font-size: .95rem
+    }
+
+    /* REVEAL ANIM */
+    .rv {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s, transform .7s
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .d1 {
+      transition-delay: .06s
+    }
+
+    .d2 {
+      transition-delay: .12s
+    }
+
+    .d3 {
+      transition-delay: .18s
+    }
+
+    .d4 {
+      transition-delay: .24s
+    }
+
+    .d5 {
+      transition-delay: .30s
+    }
+
+    /* ════════════ FOOTER ════════════ */
+    footer {
+      background: #05162a;
+      position: relative
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ac) 30%, var(--ac-dark) 70%, transparent)
+    }
+
+    .footer-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 72px 5vw 48px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .footer-logo img {
+      height: 34px;
+      object-fit: contain
+    }
+
+    .footer-logo-txt {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -.01em;
+      display: none
+    }
+
+    .footer-logo-txt em {
+      color: var(--ac);
+      font-style: normal
+    }
+
+    .footer-tagline {
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ac-dark);
+      margin-bottom: 14px
+    }
+
+    .footer-desc {
+      font-size: .82rem;
+      color: var(--text-3);
+      line-height: 1.74;
+      margin-bottom: 22px
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .f-soc {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-3);
+      font-size: .8rem;
+      transition: .2s
+    }
+
+    .f-soc:hover {
+      background: rgba(var(--ac-rgb), .12);
+      border-color: rgba(var(--ac-rgb), .28);
+      color: var(--ac);
+      transform: translateY(-2px)
+    }
+
+    .footer-col h4 {
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 9px
+    }
+
+    .footer-col ul a {
+      font-size: .82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: .2s
+    }
+
+    .footer-col ul a:hover {
+      color: var(--ac);
+      padding-left: 4px
+    }
+
+    .footer-col ul i {
+      font-size: .68rem;
+      color: var(--text-3);
+      width: 13px;
+      flex-shrink: 0
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      padding: 18px 5vw;
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .footer-copy {
+      font-size: .75rem;
+      color: var(--text-3)
+    }
+
+    .footer-copy a {
+      color: var(--ac)
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 10px
+    }
+
+    .f-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      border: 1px solid rgba(255, 255, 255, .07);
+      padding: 4px 10px;
+      border-radius: 6px
+    }
+
+    .f-badge i {
+      color: var(--ac);
+      font-size: .6rem
+    }
+
+    /* ════════════ RESPONSIVE ════════════ */
+    @media(max-width:900px) {
+      :root {
+        --nav-h: 72px
+      }
+
+      .n-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: rgba(5, 22, 42, .98);
+        border-bottom: 1px solid rgba(255, 255, 255, .06);
+        flex-direction: column;
+        padding: 18px 5vw 22px;
+        gap: 3px;
+        backdrop-filter: blur(28px)
+      }
+
+      .n-links.open {
+        display: flex
+      }
+
+      .n-link {
+        padding: 10px 14px;
+        font-size: .8rem
+      }
+
+      .n-cta {
+        font-size: .78rem;
+        padding: 10px 14px;
+        width: 100%;
+        justify-content: center
+      }
+
+      .n-ham {
+        display: flex
+      }
+
+      .haften-feature {
+        padding: 36px 28px
+      }
+
+      .haften-feature-badge {
+        display: none
+      }
+
+      .haf-card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 10px
+      }
+
+      .collab-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px
+      }
+    }
+
+    @media(max-width:600px) {
+      :root {
+        --nav-h: 66px
+      }
+
+      .collab-grid {
+        grid-template-columns: 1fr
+      }
+
+      .filter-inner {
+        flex-wrap: wrap
+      }
+
+      .filter-search {
+        max-width: 100%;
+        width: 100%
+      }
+
+      .filter-count {
+        width: 100%;
+        text-align: right
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .n-tools {
+        gap: 5px
+      }
+
+      .n-tool-btn {
+        width: 34px;
+        height: 34px
+      }
+    }
+
+    /* ════════════ FICHAS TÉCNICAS ════════════ */
+    .fichas-sec { margin-top: 8px }
+    .fichas-head { margin-bottom: 28px }
+    .fichas-head .haften-feature-desc { margin-bottom: 0 }
+    .ficha-group { margin-bottom: 36px }
+    .ficha-group[hidden], .ficha[hidden], .fichas-sec[hidden], .haften-feature[hidden], .sec-divider[hidden] { display: none !important }
+    .ficha-group-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-1);
+      margin-bottom: 14px
+    }
+    .ficha-group-title > i { color: var(--ac) }
+    .ficha-group-count {
+      font-size: .7rem;
+      font-weight: 800;
+      color: var(--ac);
+      background: rgba(var(--ac-rgb), .08);
+      border: 1px solid rgba(var(--ac-rgb), .2);
+      border-radius: 20px;
+      padding: 2px 9px
+    }
+    .ficha-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px
+    }
+    .ficha-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 100%;
+      padding: 13px 14px;
+      background: #fff;
+      border: 1px solid rgba(5, 22, 42, .09);
+      border-radius: 12px;
+      transition: border-color .2s, transform .2s, box-shadow .2s, background .2s
+    }
+    .ficha-link:hover {
+      border-color: rgba(var(--ac-rgb), .35);
+      background: #fbfdfe;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(5, 22, 42, .08)
+    }
+    .ficha-ico {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ac);
+      background: linear-gradient(135deg, rgba(var(--ac-rgb), .12), rgba(var(--ac-rgb), .05))
+    }
+    .ficha-txt { display: flex; flex-direction: column; min-width: 0; flex: 1 }
+    .ficha-name {
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--text-1);
+      line-height: 1.3
+    }
+    .ficha-meta {
+      font-size: .72rem;
+      color: var(--text-3);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+    .ficha-go {
+      flex-shrink: 0;
+      font-size: .8rem;
+      color: var(--text-3);
+      transition: color .2s, transform .2s
+    }
+    .ficha-link:hover .ficha-go { color: var(--ac); transform: translateY(2px) }
+  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/ui.css">
+  <link rel="stylesheet" href="assets/css/claro.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/paleta.css">
+    <link rel="stylesheet" href="assets/css/pro.css">
+  <link rel="stylesheet" href="assets/css/comunicados.css">
+  <link rel="stylesheet" href="assets/css/ajustes.css">
+  <link rel="stylesheet" href="assets/css/productos.css">
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div class="cur" id="cur"></div>
+  <div class="cur-r" id="curR"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-txt">Haf<em>ten</em></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="/" class="n-logo" aria-label="Haften">
+      <img src="assets/logos/logo-haften.png" alt="Haften"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="n-logo-text" style="display:none">Haf<em>ten</em></span>
+    </a>
+    <ul class="n-links" id="navLinks">
+      <li><a href="/" class="n-link">Inicio</a></li>
+      <li><a href="/nosotros" class="n-link">Nosotros</a></li>
+      <li><a href="/marcas" class="n-link">Marcas</a></li>
+      <li><a href="/catalogos" class="n-link">Catálogos</a></li>
+      <li><a href="/multimedia" class="n-link">Multimedia</a></li>
+      <li><a href="/redes" class="n-link">Redes</a></li>
+      <li><a href="/contacto" class="n-cta"><i class="fa-solid fa-envelope"></i>Contacto</a></li>
+    </ul>
+    <div class="n-tools">
+      <div class="a11y-wrap">
+        <button type="button" class="n-tool-btn" id="a11yBtn" aria-label="Opciones de accesibilidad" aria-expanded="false"
+          aria-controls="a11yPanel"><i class="fa-solid fa-universal-access" aria-hidden="true"></i></button>
+        <div class="tool-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle">
+          <div class="tp-label" id="a11yTitle">Accesibilidad</div>
+          <div class="a11y-row">
+            <span class="a11y-lbl" id="fsLbl">Tamaño de texto</span>
+            <div class="a11y-fs" role="group" aria-labelledby="fsLbl">
+              <button type="button" data-a11y-font="-1" aria-label="Reducir tamaño de texto"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+              <span class="fs-val" id="fsVal">100%</span>
+              <button type="button" data-a11y-font="1" aria-label="Aumentar tamaño de texto"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <button type="button" class="a11y-switch" role="switch" aria-checked="false" data-a11y="hc"><span class="a11y-lbl">Alto contraste</span><span class="a11y-slider" aria-hidden="true"></span></button>
+          <button type="button" class="a11y-switch" role="switch" aria-checked="false" data-a11y="motion"><span class="a11y-lbl">Sin animaciones</span><span class="a11y-slider" aria-hidden="true"></span></button>
+          <button type="button" class="a11y-switch" role="switch" aria-checked="false" data-a11y="underline"><span class="a11y-lbl">Subrayar enlaces</span><span class="a11y-slider" aria-hidden="true"></span></button>
+          <button type="button" class="a11y-switch" role="switch" aria-checked="false" data-a11y="spacing"><span class="a11y-lbl">Espaciado de lectura</span><span class="a11y-slider" aria-hidden="true"></span></button>
+          <button type="button" class="a11y-switch" role="switch" aria-checked="true" data-a11y="cursor"><span class="a11y-lbl">Cursor personalizado</span><span class="a11y-slider" aria-hidden="true"></span></button>
+          <button type="button" class="a11y-reset" data-a11y-reset><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Restablecer</button>
+        </div>
+      </div>
+      <button class="n-ham" id="menuBtn" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hx-hero pd-hero" aria-labelledby="hx-h">
+    <div class="hx-stage" style="--hx-big:16.50vw;--hx-h:380px">
+      <div class="hx-bg" aria-hidden="true">
+        <div class="hx-tone"></div><div class="hx-lines"></div>
+        <div class="hx-big">SKS</div>
+      </div>
+      <div class="hx-content">
+        <nav aria-label="Ruta de navegación"><ol class="pd-crumbs"><li><a href="/">Inicio</a></li><li><a href="/humidificadores">Humidificadores</a></li><li aria-current="page">SKS</li></ol></nav>
+        <span class="hx-eyebrow"><i class="fa-solid fa-droplet" aria-hidden="true"></i>Humidificación · Neptronic</span>
+        <h1 id="hx-h" class="hx-h1">SKS4 <span>Vapor-Vapor</span></h1>
+        <p class="hx-sub">Humidificador vapor a vapor: genera vapor limpio a partir del vapor de caldera.</p>
+        <div class="hx-row"><a href="https://wa.me/5215580070413?text=Hola%20Haften%2C%20quiero%20cotizar%20el%20humidificador%20Neptronic%20SKS." class="hx-btn hx-btn-ac" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Cotizar SKS</a><a href="assets/productos/docs/sks-manual-iom.pdf" class="hx-btn hx-btn-ghost" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Manual IOM</a></div>
+      </div>
+    </div>
+  </section>
+  <main class="pd-main" id="main">
+    <div class="pd-wrap">
+      <nav class="pd-tabs" aria-label="Líneas de producto"><a href="/humidificadores" aria-current="page" class="on"><i class="fa-solid fa-droplet" aria-hidden="true"></i>Humidificadores</a><a href="/deshumidificadores"><i class="fa-solid fa-wind" aria-hidden="true"></i>Deshumidificadores</a><a href="/calefactores"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i>Calefactores</a></nav>
+      <a class="pd-back" href="/humidificadores"><i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>Humidificadores</a>
+      <section class="pd-intro">
+        <div class="pd-intro-media"><img src="assets/productos/img/sks.webp" alt="Humidificador Neptronic SKS" fetchpriority="high"></div>
+        <div class="pd-intro-body">
+          <img class="pd-intro-logo" src="assets/productos/neptronic.svg" alt="Neptronic">
+          <h2 class="pd-model">SKS4</h2>
+          <p class="pd-model-sub">Humidificador vapor-Vapor</p>
+          <p class="pd-p">Humidificador vapor a vapor: genera vapor limpio a partir del vapor de caldera.</p>
+          <ul class="pd-chips"><li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Distribuidor autorizado</li><li><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Soporte técnico en México</li><li><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>4 documentos</li></ul>
+        </div>
+      </section>
+      <article class="pd-body">
+        <h2 class="pd-h">Descripción general</h2>
+<ul class="pd-list"><li>Capacidades de vapor de 8 a 570 kg/h (17 a 1250 lb/h)</li><li>Intercambiadores de calor de acero inoxidable (para vapor crudo)</li><li>Fácil mantenimiento: limpieza y reinstalación en minutos</li><li>Sistema de detección de nivel de agua (patente en trámite) con 2 tecnologías de sensores</li><li>Sistema integral de gestión de incrustaciones</li><li>Utiliza agua doméstica, de ósmosis inversa o desionizada</li><li>Para sistemas de distribución en ductos Multi-Steam y SAM</li><li>Disponible con comunicación BACnet MS/TP o Modbus</li><li>Módulo Ethernet opcional para BACnet IP o Modbus IP y servicios web</li><li>Sistema patentado de conservación de energía antiespumante (AFEC)</li><li>Agua de drenaje templada a menos de 60 °C (140 °F)</li><li>Se suministra con una válvula de globo accionada por Neptronic, que proporciona un control total de la modulación del vapor a baja presión</li></ul>
+<figure class="pd-fig "><a href="assets/productos/img/sks-descripcion.webp" class="pd-zoom" data-zoom aria-label="Ampliar imagen: Humidificador SKS4"><img src="assets/productos/img/sks-descripcion.webp" alt="Humidificador SKS4" loading="lazy" decoding="async"><span class="pd-zoom-ico" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span></a><figcaption>Humidificador SKS4</figcaption></figure>
+<h2 class="pd-h">Válvula de globo con actuador lineal</h2>
+<p class="pd-p">La válvula de globo eléctrica Neptronic de accionamiento lineal proporciona una salida moduladora.</p>
+<ul class="pd-list"><li>La retroalimentación electrónica del actuador permite que el controlador SKS4 monitoree la posición exacta de la válvula.</li><li>La función de seguridad cierra la válvula en caso de un corte de energía.</li><li>Suministra una fuerza máxima de 450 Newton (100 libras) a la tensión nominal.</li><li>Sus dimensiones varían de 15 mm a 50 mm (1/2 pulgada a 2 pulgadas).</li><li>Para aplicaciones de vapor a baja presión, es necesario proteger el actuador del calor generado por la válvula.</li></ul>
+<div class="pd-gallery"><figure class="pd-fig "><a href="assets/productos/img/sks-valvula.webp" class="pd-zoom" data-zoom aria-label="Ampliar imagen: Válvula de globo con actuador lineal"><img src="assets/productos/img/sks-valvula.webp" alt="Válvula de globo con actuador lineal" loading="lazy" decoding="async"><span class="pd-zoom-ico" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span></a><figcaption>Válvula de globo con actuador lineal</figcaption></figure><figure class="pd-fig "><a href="assets/productos/img/sks-componentes.webp" class="pd-zoom" data-zoom aria-label="Ampliar imagen: Componentes del SKS4"><img src="assets/productos/img/sks-componentes.webp" alt="Componentes del SKS4" loading="lazy" decoding="async"><span class="pd-zoom-ico" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span></a><figcaption>Componentes del SKS4</figcaption></figure></div>
+      </article>
+      <section class="pd-sec" aria-labelledby="docs-h"><h2 id="docs-h" class="pd-h"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Documentos</h2><div class="pd-docs"><a class="pd-doc" href="assets/productos/docs/sks-manual-iom.pdf" target="_blank" rel="noopener"><span class="pd-doc-ico" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span><span class="pd-doc-txt"><b>Manual IOM</b><small>PDF · 4.5 MB</small></span><i class="fa-solid fa-arrow-down pd-doc-go" aria-hidden="true"></i></a><a class="pd-doc" href="assets/productos/docs/sks-guia-bacnet.pdf" target="_blank" rel="noopener"><span class="pd-doc-ico" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span><span class="pd-doc-txt"><b>Guía BACnet</b><small>PDF · 626 KB</small></span><i class="fa-solid fa-arrow-down pd-doc-go" aria-hidden="true"></i></a><a class="pd-doc" href="assets/productos/docs/sks-guia-modbus.pdf" target="_blank" rel="noopener"><span class="pd-doc-ico" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span><span class="pd-doc-txt"><b>Guía Modbus</b><small>PDF · 484 KB</small></span><i class="fa-solid fa-arrow-down pd-doc-go" aria-hidden="true"></i></a><a class="pd-doc" href="assets/productos/docs/sks-checklist-de-arranque.pdf" target="_blank" rel="noopener"><span class="pd-doc-ico" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span><span class="pd-doc-txt"><b>Checklist de arranque</b><small>PDF · 101 KB</small></span><i class="fa-solid fa-arrow-down pd-doc-go" aria-hidden="true"></i></a></div></section>
+      <section class="pd-sec" aria-labelledby="vid-h"><h2 id="vid-h" class="pd-h"><i class="fa-brands fa-youtube" aria-hidden="true"></i>Videos</h2><div class="pd-videos"><a class="pd-video" href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener"><span class="pd-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><b>Panel de control</b><small>SKS · Neptronic</small></a><a class="pd-video" href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener"><span class="pd-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><b>Perfil de control</b><small>SKS · Neptronic</small></a><a class="pd-video" href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener"><span class="pd-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><b>Características y componentes</b><small>SKS · Neptronic</small></a><a class="pd-video" href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener"><span class="pd-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><b>Parámetros de configuración</b><small>SKS · Neptronic</small></a><a class="pd-video" href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener"><span class="pd-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><b>Servicio y mantenimiento</b><small>SKS · Neptronic</small></a><a class="pd-video" href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener"><span class="pd-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span><b>Alarmas y solución de problemas</b><small>SKS · Neptronic</small></a></div><p class="pd-note">Los videos están en nuestro canal de YouTube <a href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener">@Haftenoficial</a>.</p></section>
+      <section class="pd-sec" aria-labelledby="otros-h"><h2 id="otros-h" class="pd-h"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Otros humidificadores</h2><div class="pd-grid is-mini"><a class="pd-card" href="/humidificadores/ske"><span class="pd-card-img"><img src="assets/productos/img/ske.webp" alt="SKE Eléctrico" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKE</b><small>Eléctrico</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="pd-card" href="/humidificadores/skg"><span class="pd-card-img"><img src="assets/productos/img/skg.webp" alt="SKG Gas" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKG</b><small>Gas</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="pd-card" href="/humidificadores/skh"><span class="pd-card-img"><img src="assets/productos/img/skh.webp" alt="SKH Alta presión" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKH</b><small>Alta presión</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="pd-card" href="/humidificadores/skvf"><span class="pd-card-img"><img src="assets/productos/img/ske.webp" alt="SKVF Enfriador Evaporativo" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKVF</b><small>Enfriador Evaporativo</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="pd-card" href="/humidificadores/skro"><span class="pd-card-img"><img src="assets/productos/img/skro.webp" alt="SKRO Ósmosis Inversa" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKRO</b><small>Ósmosis Inversa</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="pd-card" href="/humidificadores/skv"><span class="pd-card-img"><img src="assets/productos/img/skv.webp" alt="SKV Humidificador Evaporativo" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKV</b><small>Humidificador Evaporativo</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="pd-card" href="/humidificadores/skd"><span class="pd-card-img"><img src="assets/productos/img/skd.webp" alt="SKD Vapor directo" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKD</b><small>Vapor directo</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a><a class="pd-card" href="/humidificadores/skr"><span class="pd-card-img"><img src="assets/productos/img/skr.webp" alt="SKR Residencial" loading="lazy" decoding="async"></span><span class="pd-card-txt"><b>SKR</b><small>Residencial</small></span><span class="pd-card-go">Ver ficha <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></div></section>
+      <section class="pd-cta" aria-label="Asesoría">
+        <div><h2>¿Necesitas ayuda para seleccionar tu humidificador?</h2><p>Un ingeniero de Haften revisa tu aplicación, calcula la capacidad y te envía la cotización.</p></div>
+        <div class="pd-cta-row"><a class="pd-btn is-wa" href="https://wa.me/5215580070413?text=Hola%20Haften%2C%20necesito%20asesor%C3%ADa%20para%20seleccionar%20un%20humidificador." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Cotizar por WhatsApp</a><a class="pd-btn is-ghost" href="/contacto"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Formulario de contacto</a></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-logo">
+          <img src="assets/logos/logo-haften-white.png" alt="Haften"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="footer-logo-txt" style="display:none">Haf<em>ten</em></span>
+        </div>
+        <div class="footer-tagline">HVAC · BMS · Medición de Energía</div>
+        <p class="footer-desc">Distribución especializada de equipos y sistemas de control HVAC/R-BMS en México desde
+          1999. Una solución completa en el mismo lugar.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/HaftenOficial" target="_blank" rel="noopener" class="f-soc"
+            aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/Haftenoficial" target="_blank" rel="noopener" class="f-soc"
+            aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@Haftenoficial/videos" target="_blank" rel="noopener" class="f-soc"
+            aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/haften/" target="_blank" rel="noopener" class="f-soc"
+            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://x.com/haften1" target="_blank" rel="noopener" class="f-soc" aria-label="X"><i
+              class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.tiktok.com/@Haftenoficial/" target="_blank" rel="noopener" class="f-soc"
+            aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="/"><i class="fa-solid fa-house"></i>Inicio</a></li>
+          <li><a href="/nosotros"><i class="fa-solid fa-building"></i>Nosotros</a></li>
+          <li><a href="/marcas"><i class="fa-solid fa-tag"></i>Marcas</a></li>
+          <li><a href="/catalogos"><i class="fa-solid fa-file-pdf"></i>Catálogos</a></li>
+          <li><a href="/multimedia"><i class="fa-solid fa-circle-play"></i>Multimedia</a></li>
+          <li><a href="/redes"><i class="fa-solid fa-share-nodes"></i>Redes</a></li>
+          <li><a href="/contacto"><i class="fa-solid fa-envelope"></i>Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:info@haften.com.mx"><i
+                class="fa-solid fa-envelope"></i>info@haften.com.mx</a></li>
+          <li><a href="https://haften.com.mx" target="_blank" rel="noopener"><i
+                class="fa-solid fa-globe"></i>haften.com.mx</a></li>
+          <li><a href="/contacto#sucursales"><i class="fa-solid fa-map-pin"></i>Ciudad de México</a></li>
+          <li><a href="/contacto#sucursales"><i class="fa-solid fa-map-pin"></i>Monterrey, N.L.</a></li>
+          <li><a href="/contacto#sucursales"><i class="fa-solid fa-map-pin"></i>Guadalajara, Jal.</a></li>
+          <li><a href="/contacto#sucursales"><i class="fa-solid fa-map-pin"></i>León · Cancún</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sectores</h4>
+        <ul>
+          <li><a href="/contacto"><i class="fa-solid fa-industry"></i>Industrial</a></li>
+          <li><a href="/contacto"><i class="fa-solid fa-building-columns"></i>Comercial</a></li>
+          <li><a href="/contacto"><i class="fa-solid fa-hospital"></i>Hospitalario</a></li>
+          <li><a href="/contacto"><i class="fa-solid fa-hotel"></i>Hotelero</a></li>
+          <li><a href="/contacto"><i class="fa-solid fa-flask"></i>Laboratorio</a></li>
+          <li><a href="/contacto"><i class="fa-solid fa-house"></i>Residencial</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2025 Haften · Todos los derechos reservados · <a href="https://haften.com.mx"
+          target="_blank" rel="noopener">haften.com.mx</a></span>
+      <div class="footer-badges">
+        <span class="f-badge"><i class="fa-solid fa-shield-check"></i>Distribuidor Autorizado</span>
+        <span class="f-badge"><i class="fa-solid fa-certificate"></i>+<span data-years>27</span> años</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    let fontScale = 1;
+
+    // LOADER
+    (function () {
+      function done() { document.getElementById('loader').classList.add('done') }
+      document.readyState === 'loading'
+        ? document.addEventListener('DOMContentLoaded', () => setTimeout(done, 500))
+        : setTimeout(done, 300);
+      setTimeout(done, 2500);
+    })();
+
+    // CURSOR
+    const cur = document.getElementById('cur'), curR = document.getElementById('curR');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px' });
+    (function loop() { rx += (mx - rx) * .55; ry += (my - ry) * .55; curR.style.left = rx + 'px'; curR.style.top = ry + 'px'; requestAnimationFrame(loop) })();
+    document.querySelectorAll('a,button,input,.cat-card,.haf-card').forEach(el => {
+      el.addEventListener('mouseenter', () => { cur.style.width = '14px'; cur.style.height = '14px' });
+      el.addEventListener('mouseleave', () => { cur.style.width = '10px'; cur.style.height = '10px' });
+    });
+
+    // NAVBAR SCROLL
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // HAMBURGER
+    const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', e => { e.stopPropagation(); navLinks.classList.toggle('open'); menuBtn.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', navLinks.classList.contains('open')) });
+    document.addEventListener('click', e => { if (!e.target.closest('#navbar')) { navLinks.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false') } });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false') }));
+  </script>
+  <script src="assets/js/productos.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/comunicados.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/buscar.js"></script>
+  <script src="assets/js/pro.js"></script>
+</body>
+
+</html>

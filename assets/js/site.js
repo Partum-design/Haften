@@ -179,3 +179,9 @@
 
   apply();
 })();
+
+/* HAFTEN — años de experiencia calculados desde la fundación (1999) */
+(function () {
+  var years = new Date().getFullYear() - 1999;
+  document.querySelectorAll('[data-years]').forEach(function (el) { el.textContent = years; });
+})();

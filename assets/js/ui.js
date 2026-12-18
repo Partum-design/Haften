@@ -104,10 +104,9 @@
     { k: ['loytec'], n: 'LOYTEC', d: 'automatización de edificios e integración', id: 20 },
     { k: ['onicon'], n: 'ONICON', d: 'medidores de flujo y energía térmica', id: 21 },
     { k: ['meitav'], n: 'Meitav-tec', d: 'termostatos y controladores', id: 22 },
-    { k: ['neptronic'], n: 'Neptronic', d: 'humidificadores, actuadores y controladores HVAC', id: 23 },
+    { k: ['neptronic'], n: 'Neptronic', d: 'humidificadores (vapor, gas y adiabáticos), calefactores eléctricos, actuadores, válvulas y termostatos para hospitales, data centers y laboratorios', id: 23 },
     { k: ['senva'], n: 'Senva', d: 'sensores y transductores de corriente', id: 24 },
     { k: ['vaisala'], n: 'Vaisala', d: 'medición de humedad, CO₂ y temperatura', id: 25 },
-    { k: ['setra'], n: 'Setra', d: 'transductores de presión para áreas críticas', id: 27 },
     { k: ['badger'], n: 'Badger Meter', d: 'medición de flujo', id: 0 },
     { k: ['griswold'], n: 'Griswold Controls', d: 'válvulas de balanceo', id: 0 }
   ];
@@ -127,8 +126,8 @@
   };
   var OFFICES = [
     { k: ['cdmx', 'ciudad de mexico', 'mexico city', 'df', 'matriz', 'roma'], n: 'Ciudad de México — Casa matriz', a: 'Tehuantepec 125, Col. Roma Sur, Alc. Cuauhtémoc, C.P. 06760, CDMX', map: 'https://www.google.com/maps/search/?api=1&query=Haften%2C%20Tehuantepec%20125%2C%20Roma%20Sur%2C%20CDMX' },
-    { k: ['monterrey', 'nuevo leon', 'mty', 'noreste'], n: 'Monterrey, N.L.', a: 'Oficina regional noreste (Nuevo León, Coahuila y Tamaulipas)', map: 'https://www.google.com/maps/search/?api=1&query=Monterrey%2C%20Nuevo%20Le%C3%B3n' },
-    { k: ['guadalajara', 'jalisco', 'gdl', 'occidente'], n: 'Guadalajara, Jal.', a: 'Av. Miguel Hidalgo y Costilla 2430, Vallarta Nte., C.P. 44690, Zapopan, Jal.', map: 'https://www.google.com/maps/search/?api=1&query=Haften%20Gdl%2C%20Av.%20Miguel%20Hidalgo%20y%20Costilla%202430%2C%20Zapopan' },
+    { k: ['monterrey', 'nuevo leon', 'mty', 'noreste'], n: 'Monterrey, N.L.', a: 'Oficina regional noreste (Nuevo León, Coahuila y Tamaulipas) · atención con cita', map: 'https://www.google.com/maps/search/?api=1&query=Monterrey%2C%20Nuevo%20Le%C3%B3n' },
+    { k: ['guadalajara', 'jalisco', 'gdl', 'occidente'], n: 'Guadalajara, Jal.', a: 'Oficina regional occidente · atención con cita', map: 'https://www.google.com/maps/search/?api=1&query=Guadalajara%2C%20Jalisco' },
     { k: ['leon', 'guanajuato', 'bajio', 'queretaro', 'gto'], n: 'León, Gto.', a: 'Oficina regional del Bajío (Guanajuato, Querétaro, Aguascalientes)', map: 'https://www.google.com/maps/search/?api=1&query=Le%C3%B3n%2C%20Guanajuato' },
     { k: ['cancun', 'quintana roo', 'yucatan', 'merida', 'sureste', 'riviera'], n: 'Cancún, Q. Roo', a: 'Av. Muyil 39, Villas del Carmen, C.P. 77516, Cancún, Q. Roo', map: 'https://www.google.com/maps/search/?api=1&query=HAFTEN%20CANCUN%2C%20Av.%20Muyil%2039%2C%20Canc%C3%BAn' }
   ];
@@ -149,8 +148,6 @@
     { t: 'Catálogos', i: 'fa-solid fa-book-open', q: 'Catálogos' },
     { t: 'Fichas técnicas', i: 'fa-solid fa-file-pdf', q: 'Fichas técnicas' },
     { t: 'Sucursales', i: 'fa-solid fa-location-dot', q: 'Sucursales' },
-    { t: 'Soporte técnico', i: 'fa-solid fa-screwdriver-wrench', q: 'Soporte técnico' },
-    { t: 'Horario', i: 'fa-regular fa-clock', q: 'Horario' },
     { t: 'Hablar con un asesor', i: 'fa-brands fa-whatsapp', q: 'Hablar con un asesor' }
   ];
 
@@ -167,6 +164,21 @@
 
   var state = { step: null, data: {} };
 
+  // leads del asistente: se guardan en el navegador y se emiten como evento
+  // para que el panel administrativo / CRM los recoja cuando esté conectado
+  function saveLead(d) {
+    var lead = { fecha: new Date().toISOString(), nombre: d.name, telefono: d.phone, interes: d.product, cantidad: d.qty, pagina: location.pathname, origen: 'chatbot' };
+    try {
+      var all = JSON.parse(localStorage.getItem('haften-leads') || '[]');
+      all.push(lead);
+      localStorage.setItem('haften-leads', JSON.stringify(all.slice(-50)));
+    } catch (e) { }
+    try { document.dispatchEvent(new CustomEvent('haften:lead', { detail: lead })); } catch (e) { }
+    if (window.HAFTEN_LEADS_ENDPOINT && window.fetch) {
+      fetch(window.HAFTEN_LEADS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }).catch(function () { });
+    }
+  }
+
   function reply(raw) {
     var q = norm(raw).trim();
     var has = function () { for (var i = 0; i < arguments.length; i++) if (q.indexOf(arguments[i]) >= 0) return true; return false; };
@@ -181,12 +193,17 @@
       return { html: 'Gracias. ¿A nombre de quién y de qué empresa hacemos la cotización?', chips: ['Prefiero no decirlo'] };
     }
     if (state.step === 'quote-name') {
-      state.data.name = raw; state.step = null;
+      state.data.name = raw; state.step = 'quote-phone';
+      return { html: 'Gracias, ' + esc(raw.split(/\s+/)[0]) + '. ¿A qué <strong>teléfono</strong> te podemos contactar?', chips: ['Prefiero no decirlo'] };
+    }
+    if (state.step === 'quote-phone') {
+      state.data.phone = raw; state.step = null;
       var d = state.data;
-      var txt = 'Hola Haften, solicito una cotización.\n• Producto: ' + d.product + '\n• Cantidad / entrega: ' + d.qty + '\n• Contacto: ' + d.name;
+      saveLead(d);
+      var txt = 'Hola Haften, solicito una cotización.\n• Producto / marca: ' + d.product + '\n• Cantidad / entrega: ' + d.qty + '\n• Contacto: ' + d.name + '\n• Teléfono: ' + d.phone;
       state.data = {};
       return {
-        html: '¡Listo! Esta es tu solicitud:<ul><li><strong>Producto:</strong> ' + esc(d.product) + '</li><li><strong>Cantidad / entrega:</strong> ' + esc(d.qty) + '</li><li><strong>Contacto:</strong> ' + esc(d.name) + '</li></ul>Envíala por el medio que prefieras y un ingeniero de ventas te responde en menos de 24 h hábiles.' +
+        html: '¡Listo! Esta es tu solicitud:<ul><li><strong>Producto / marca:</strong> ' + esc(d.product) + '</li><li><strong>Cantidad / entrega:</strong> ' + esc(d.qty) + '</li><li><strong>Contacto:</strong> ' + esc(d.name) + '</li><li><strong>Teléfono:</strong> ' + esc(d.phone) + '</li></ul>Envíala por el medio que prefieras y nuestro equipo de ingeniería te dará seguimiento.' +
           '<div class="hz-cards">' + card(waLink(txt), 'fa-brands fa-whatsapp', 'Enviar por WhatsApp', 'Respuesta más rápida', true) +
           card(mailLink(C.ventas, 'Solicitud de cotización — ' + d.product, txt), 'fa-solid fa-envelope', 'Enviar por correo', C.ventas) + '</div>'
       };
@@ -194,7 +211,7 @@
 
     if (!q) return null;
     if (/^(hola|buen[oa]s|que tal|hey|saludos)\b/.test(q) && q.length < 30)
-      return { html: '¡Hola! 👋 Soy el asistente de <strong>Haften</strong>. Te ayudo con cotizaciones, catálogos, fichas técnicas, sucursales o soporte. ¿Qué necesitas?', chips: ['Cotizar', 'Catálogos', 'Sucursales'] };
+      return { html: '¡Hola! 👋 Soy <strong>' + BOT + '</strong>, el asistente de Haften. Te ayudo con cotizaciones, catálogos, fichas técnicas, sucursales o soporte. ¿Qué necesitas?', chips: ['Cotizar', 'Catálogos', 'Sucursales'] };
     if (has('gracias', 'thank'))
       return { html: '¡Con gusto! Si necesitas algo más, aquí estoy. 🙌', chips: ['Hablar con un asesor', 'Catálogos'] };
     if (has('adios', 'bye', 'hasta luego'))
@@ -232,22 +249,22 @@
     if (o.length && !has('catalog'))
       return { html: o.map(function (x) { return '<strong>' + esc(x.n) + '</strong><br>' + esc(x.a); }).join('<br><br>') + '<div class="hz-cards">' + o.map(function (x) { return card(x.map, 'fa-solid fa-map-location-dot', 'Abrir en Google Maps', x.n, true); }).join('') + card(waLink('Hola Haften, quiero agendar una visita en ' + o[0].n.replace(/\.$/, '') + '.'), 'fa-brands fa-whatsapp', 'Agendar una visita', 'WhatsApp', true) + '</div>' };
     if (has('sucursal', 'oficina', 'ubicacion', 'direccion', 'donde estan', 'donde se encuentran', 'mapa', 'domicilio'))
-      return { html: 'Tenemos <strong>5 sucursales</strong>:<ul><li><strong>Ciudad de México</strong> (casa matriz) — Tehuantepec 125, Roma Sur</li><li><strong>Monterrey</strong> — noreste</li><li><strong>Guadalajara</strong> — Av. Miguel Hidalgo y Costilla 2430</li><li><strong>León</strong> — Bajío</li><li><strong>Cancún</strong> — Av. Muyil 39</li></ul>¿Cuál te queda más cerca?', chips: ['CDMX', 'Monterrey', 'Guadalajara', 'León', 'Cancún'] };
+      return { html: 'Tenemos <strong>5 sucursales</strong>:<ul><li><strong>Ciudad de México</strong> (casa matriz) — Tehuantepec 125, Roma Sur</li><li><strong>Monterrey</strong> — noreste</li><li><strong>Guadalajara</strong> — occidente</li><li><strong>León</strong> — Bajío</li><li><strong>Cancún</strong> — Av. Muyil 39</li></ul>¿Cuál te queda más cerca?', chips: ['CDMX', 'Monterrey', 'Guadalajara', 'León', 'Cancún'] };
 
     if (has('ficha', 'datasheet', 'hoja tecnica', 'especificacion', 'termostato'))
       return { html: 'Tenemos <strong>39 fichas técnicas</strong> de termostatos, controladores, válvulas y medidores. Escribe el modelo (por ejemplo <em>TEC3000</em> o <em>BAST-421</em>) o explóralas todas:<div class="hz-cards">' + card('/catalogos#fichas', 'fa-solid fa-file-lines', 'Explorar fichas técnicas', '39 documentos') + '</div>', chips: ['TEC3000', 'Nest', 'AL40MET3'] };
     if (has('catalog', 'pdf', 'descarg', 'brochure', 'folleto'))
-      return { html: 'En <strong>Catálogos</strong> encuentras el Catálogo HAFTEN 2025 y los de nuestras 19 marcas, con búsqueda y filtros por categoría.<div class="hz-cards">' + card('/catalogos', 'fa-solid fa-book-open', 'Ir a Catálogos', 'Búsqueda por marca o modelo') + '</div>¿Buscas el de alguna marca en particular?', chips: ['Belimo', 'Dwyer', 'Johnson Controls', 'Vaisala'] };
+      return { html: 'En <strong>Catálogos</strong> encuentras el Catálogo general HAFTEN y los de nuestras marcas, con búsqueda y filtros por categoría.<div class="hz-cards">' + card('/catalogos', 'fa-solid fa-book-open', 'Ir a Catálogos', 'Búsqueda por marca o modelo') + '</div>¿Buscas el de alguna marca en particular?', chips: ['Belimo', 'Dwyer', 'Johnson Controls', 'Vaisala'] };
     if (has('soporte', 'tecnico', 'falla', 'problema', 'instalacion', 'configur', 'garantia', 'ingenier', 'ayuda tecnica', 'no funciona', 'puesta en marcha'))
       return { html: 'Nuestro equipo de <strong>ingeniería</strong> te ayuda con selección, instalación, configuración y garantías. Cuéntales el modelo y lo que ocurre:' + '<div class="hz-cards">' + card(mailLink(C.ing, 'Soporte técnico', 'Hola, necesito apoyo técnico con:\n\nModelo: \nDescripción: '), 'fa-solid fa-screwdriver-wrench', 'Escribir a ingeniería', C.ing) + card(waLink('Hola Haften, necesito soporte técnico con un equipo.'), 'fa-brands fa-whatsapp', 'Soporte por WhatsApp', C.wa, true) + '</div>' };
     if (has('horario', 'abierto', 'abren', 'cierran', 'atienden') || /\bhoras?\b/.test(q)) {
       var on = openNow();
-      return { html: (on === null ? '' : (on ? '🟢 <strong>Estamos abiertos ahora.</strong><br>' : '🔴 <strong>Ahora estamos fuera de horario</strong>; te respondemos el siguiente día hábil.<br>')) + '<ul><li>Lunes a viernes: 8:00 – 17:30</li><li>Sábados, domingos y festivos: cerrado</li></ul><small>Hora del centro de México.</small>', chips: ['Hablar con un asesor'] };
+      return { html: (on === null ? '' : (on ? '🟢 <strong>Estamos abiertos ahora.</strong><br>' : '🔴 <strong>Ahora estamos fuera de horario</strong>; te respondemos el siguiente día hábil.<br>')) + '<ul><li>Lunes a viernes: 8:00 – 17:30</li><li>Asistente virtual: 24/7 (canaliza tus solicitudes de fin de semana)</li></ul><small>Hora del centro de México.</small>', chips: ['Hablar con un asesor'] };
     }
     if (has('asesor', 'humano', 'persona', 'agente', 'vendedor', 'ejecutivo', 'whatsapp', 'llamar', 'telefono', 'contacto', 'correo', 'email', 'mail'))
       return { html: 'Claro, te comunico con un asesor de Haften:' + contactCards('Hola Haften, me gustaría hablar con un asesor.') };
     if (has('marca', 'que venden', 'productos', 'distribu', 'representan'))
-      return { html: 'Representamos <strong>21 marcas</strong> líderes: Belimo, Johnson Controls, Dwyer Omega, FlowCon, Vaisala, ONICON, Setra, LOYTEC, Neptronic, Delta y más. Actuadores, válvulas, sensores, medidores, variadores y controladores.<div class="hz-cards">' + card('/marcas', 'fa-solid fa-tags', 'Ver marcas', '') + '</div>', chips: ['Belimo', 'Cotizar'] };
+      return { html: 'Representamos <strong>más de 20 marcas</strong> líderes: Belimo, Johnson Controls, Dwyer Omega, FlowCon, Vaisala, ONICON, LOYTEC, Neptronic, Delta y más. Actuadores, válvulas, sensores, medidores, variadores y controladores.<div class="hz-cards">' + card('/marcas', 'fa-solid fa-tags', 'Ver marcas', '') + '</div>', chips: ['Belimo', 'Cotizar'] };
     if (has('humid', 'deshumid', 'calefact', 'actuador', 'valvula', 'sensor', 'medidor', 'variador', 'vfd', 'bacnet', 'controlador', 'damper', 'transmisor', 'manometro', 'co2'))
       return { html: 'Sí manejamos ese tipo de equipo. Para recomendarte el modelo correcto, un ingeniero puede revisar tu aplicación. ¿Te preparo una cotización?', chips: ['Quiero una cotización', 'Fichas técnicas', 'Hablar con un asesor'] };
     if (has('trabajo', 'empleo', 'vacante', 'bolsa'))
@@ -264,15 +281,18 @@
   }
 
   /* ── interfaz ── */
+  // nombre provisional del personaje y su avatar (cambiar aquí cuando el cliente lo defina)
+  var BOT = 'Haftencito';
+  var AVATAR = '<i class="fa-solid fa-helmet-safety" aria-hidden="true"></i>';
   var STORE = 'haften-chat-v2';
   var fab = document.createElement('button');
   fab.type = 'button';
   fab.className = 'hz-fab';
   fab.id = 'chatFab';
-  fab.setAttribute('aria-label', 'Abrir chat de atención Haften');
+  fab.setAttribute('aria-label', 'Abrir chat con ' + BOT);
   fab.setAttribute('aria-expanded', 'false');
   fab.setAttribute('aria-controls', 'chatWindow');
-  fab.innerHTML = '<i class="fa-solid fa-comment-dots ic-open" aria-hidden="true"></i><i class="fa-solid fa-xmark ic-close" aria-hidden="true"></i><span class="hz-badge" aria-hidden="true">1</span>';
+  fab.innerHTML = '<span class="hz-mascot ic-open" aria-hidden="true">' + AVATAR + '</span><i class="fa-solid fa-xmark ic-close" aria-hidden="true"></i><span class="hz-badge" aria-hidden="true">1</span>';
 
   var teaser = document.createElement('div');
   teaser.className = 'hz-teaser';
@@ -287,8 +307,8 @@
   win.setAttribute('aria-labelledby', 'hzName');
   win.innerHTML =
     '<div class="hz-head">' +
-    '<div class="hz-avatar" aria-hidden="true">H</div>' +
-    '<div class="hz-title"><div class="hz-name" id="hzName">Asistente Haften</div><div class="hz-status" id="hzStatus"></div></div>' +
+    '<div class="hz-avatar" aria-hidden="true">' + AVATAR + '</div>' +
+    '<div class="hz-title"><div class="hz-name" id="hzName">' + BOT + ' · Asistente Haften</div><div class="hz-status" id="hzStatus"></div></div>' +
     '<button type="button" class="hz-hbtn" id="hzReset" aria-label="Reiniciar conversación" title="Reiniciar conversación"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>' +
     '<button type="button" class="hz-hbtn" id="chatClose" aria-label="Cerrar chat" title="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>' +
     '</div>' +
@@ -308,7 +328,29 @@
   waFab.target = '_blank';
   waFab.rel = 'noopener';
   waFab.setAttribute('aria-label', 'Escríbenos por WhatsApp');
-  waFab.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="hz-wa-tip">¿Hablamos por WhatsApp?</span>';
+  waFab.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="hz-wa-tip">¿Te ayudamos con algo? <b>Podemos atenderte</b></span>';
+
+  // cada cierto tiempo el botón de WhatsApp vibra y muestra su globo
+  (function () {
+    var n = 0;
+    setTimeout(function nudge() {
+      if (n++ >= 6) return;
+      if (!reduce() && !body.classList.contains('hz-open') && !document.hidden) {
+        waFab.classList.add('nudge');
+        setTimeout(function () { waFab.classList.remove('nudge'); }, 5200);
+      }
+      setTimeout(nudge, 30000);
+    }, 12000);
+  })();
+
+  // el botón de accesibilidad pasa a flotar en la esquina inferior izquierda
+  var a11y = document.querySelector('#navbar .a11y-wrap');
+  if (a11y) {
+    var dock = document.createElement('div');
+    dock.className = 'a11y-dock';
+    dock.appendChild(a11y);
+    body.appendChild(dock);
+  }
 
   body.appendChild(teaser);
   body.appendChild(waFab);
@@ -376,7 +418,7 @@
   function greet() {
     msgs.innerHTML = '<div class="hz-day">Hoy</div>';
     history = []; state.step = null; state.data = {};
-    add('bot', '¡Hola! 👋 Soy el asistente de <strong>Haften</strong>.');
+    add('bot', '¡Hola! 👋 Soy <strong>' + BOT + '</strong>, el ingeniero virtual de Haften.');
     add('bot', 'Puedo ayudarte a <strong>cotizar</strong>, encontrar un <strong>catálogo o ficha técnica</strong>, ubicar tu <strong>sucursal</strong> más cercana o comunicarte con un <strong>ingeniero</strong>. Elige una opción o escribe tu pregunta.');
     chips();
     save();
@@ -414,7 +456,7 @@
     win.classList.remove('open');
     body.classList.remove('hz-open');
     fab.setAttribute('aria-expanded', 'false');
-    fab.setAttribute('aria-label', 'Abrir chat de atención Haften');
+    fab.setAttribute('aria-label', 'Abrir chat con ' + BOT);
     if (focusFab) fab.focus();
   }
   // si otro script cierra la ventana (p. ej. Escape global), sincroniza el estado

@@ -23,11 +23,10 @@
     { n: 'Johnson Controls', f: 'johnson-controls.png', k: 'bms metasys facility explorer controladores', cat: true, c: '#1e5bc6', pdf: 'johnson-controls', o: 'EUA', d: 'Controladores Facility Explorer, sensores y soluciones BMS para edificios inteligentes.' },
     { n: 'LOYTEC', f: 'loytec.png', k: 'bms controladores gateways l-vis', cat: true, c: '#d0142c', pdf: 'loytec', o: 'Austria', d: 'Controladores, gateways y paneles L-VIS para BACnet, KNX y Modbus.' },
     { n: 'Meitav-Tec', f: 'meitav-tec.png', k: 'termostatos humidostatos fan coil', cat: 'Meitav', c: '#2a2fa0', pdf: 'meitav', o: 'Israel', d: 'Termostatos y humidostatos digitales para fan & coil, hotelería y oficinas.' },
-    { n: 'Neptronic', f: 'neptronic.png', k: 'humidificadores calefactores actuadores', cat: true, c: '#1e64a8', pdf: 'neptronic', o: 'Canadá', d: 'Humidificadores de vapor, calefactores eléctricos de ducto, actuadores y válvulas.' },
+    { n: 'Neptronic', f: 'neptronic.png', k: 'humidificadores calefactores actuadores valvulas termostatos hospitales data center laboratorios', cat: true, c: '#1e64a8', pdf: 'neptronic', o: 'Canadá', d: 'Humidificadores (vapor eléctrico, gas y adiabáticos), calefactores eléctricos, actuadores, válvulas de control y termostatos para hospitales, data centers y laboratorios.' },
     { n: 'ONICON', f: 'onicon.png', k: 'btu energia termica flujo', cat: true, c: '#0c84cc', pdf: 'onicon', o: 'EUA', d: 'Medidores de flujo y de energía térmica (BTU) para facturación y eficiencia.' },
     { n: 'Particles Plus', f: 'particles-plus.png', k: 'contadores de particulas salas limpias areas criticas', c: '#e42424', pdf: '', o: 'EUA', d: 'Contadores de partículas para salas limpias, farmacéutica y calidad de aire.' },
     { n: 'Senva', f: 'senva.png', k: 'sensores corriente relevadores', cat: true, c: '#b07a3e', pdf: 'senva', o: 'EUA', d: 'Sensores de calidad de aire, corriente, relevadores y contactores para HVAC y BMS.' },
-    { n: 'Setra Systems', f: 'setra-systems.png', k: 'presion salas limpias areas criticas', cat: 'Setra', c: '#1f5fa9', pdf: 'setra', o: 'EUA', d: 'Transductores de presión de alta precisión para áreas críticas y laboratorios.' },
     { n: 'Vaisala', f: 'vaisala.png', k: 'humedad temperatura co2 instrumentacion', cat: true, c: '#1f5a9e', pdf: 'vaisala', o: 'Finlandia', d: 'Instrumentos de referencia para humedad, temperatura y CO₂ en procesos críticos.' }
   ];
   window.HAFTEN_BRANDS = BRANDS;
@@ -42,7 +41,8 @@
     ['Variadores de frecuencia (VFDs)', 'fa-solid fa-bolt', 'variadores'],
     ['Gateways, routers, módulos IO y controladores BMS', 'fa-solid fa-network-wired', 'gateways'],
     ['HMIs, supervisores y power meters', 'fa-solid fa-display', 'power meters'],
-    ['Humidificadores y deshumidificadores', 'fa-solid fa-droplet', 'humidific'],
+    ['Humidificadores', 'fa-solid fa-droplet', 'humidificadores'],
+    ['Deshumidificadores', 'fa-solid fa-wind', 'deshumidificadores'],
     ['Calefactores eléctricos', 'fa-solid fa-fire-flame-curved', 'calefactores'],
     ['Termostatos y humidostatos digitales', 'fa-solid fa-temperature-half', 'termostatos'],
     ['Sensores para áreas críticas', 'fa-solid fa-shield-virus', 'salas limpias'],
@@ -77,7 +77,29 @@
   BRANDS.forEach(function (b) {
     IDX.push({ type: 'Marca', t: b.n, s: 'Ver marca y productos', u: '/marcas?q=' + encodeURIComponent(b.n), logo: b.f, h: norm(b.n + ' ' + b.k), cat: b.cat });
   });
-  CATS.forEach(function (c) { IDX.push({ type: 'Categoría', t: c[0], s: 'Marcas que la ofrecen', u: '/marcas?q=' + encodeURIComponent(c[2]), i: c[1], h: norm(c[0] + ' ' + c[2]) }); });
+  // líneas con página propia
+  var LINE = { humidificadores: '/humidificadores', deshumidificadores: '/deshumidificadores', calefactores: '/calefactores' };
+  CATS.forEach(function (c) {
+    var own = LINE[c[2]];
+    IDX.push({ type: 'Categoría', t: c[0], s: own ? 'Modelos, fichas y documentos' : 'Marcas que la ofrecen', u: own || '/marcas?q=' + encodeURIComponent(c[2]), i: c[1], h: norm(c[0] + ' ' + c[2]) });
+  });
+  /* ── MODELOS CON FICHA ── */
+  [
+    ['SKE', 'Humidificador eléctrico', 'humidificadores/ske', 'ske4 vapor electrico neptronic'],
+    ['SKS', 'Humidificador vapor-vapor', 'humidificadores/sks', 'sks4 vapor a vapor caldera neptronic'],
+    ['SKG', 'Humidificador a gas', 'humidificadores/skg', 'skg4 gas neptronic'],
+    ['SKH', 'Humidificador de alta presión', 'humidificadores/skh', 'skh4 adiabatico niebla neptronic'],
+    ['SKVF', 'Enfriador evaporativo', 'humidificadores/skvf', 'enfriamiento evaporativo neptronic'],
+    ['SKRO', 'Ósmosis inversa', 'humidificadores/skro', 'osmosis inversa tratamiento de agua neptronic'],
+    ['SKV', 'Humidificador evaporativo', 'humidificadores/skv', 'evaporativo ducto neptronic'],
+    ['SKD', 'Humidificador de vapor directo', 'humidificadores/skd', 'inyeccion directa multi-steam neptronic'],
+    ['SKR', 'Humidificador residencial', 'humidificadores/skr', 'residencial neptronic'],
+    ['MiniPAC', 'Deshumidificador desecante compacto', 'deshumidificadores/minipac', 'minipac mp-100 mp100 rotor desecante bry-air bry air'],
+    ['FLI', 'Deshumidificador para manejo de aire', 'deshumidificadores/fli', 'fli bry-air bry air manejadora'],
+    ['Calefactores eléctricos', 'Bobina abierta y elemento tubular', 'calefactores', 'calefactor ducto hec neptronic resistencia']
+  ].forEach(function (m) {
+    IDX.push({ type: 'Modelo', t: m[0], s: m[1], u: '/' + m[2], i: 'fa-solid fa-box-open', h: norm(m[0] + ' ' + m[1] + ' ' + m[3]) });
+  });
 
   function search(q) {
     q = norm(q).trim();
@@ -102,7 +124,35 @@
       var cq = top.cat === true ? top.t : top.cat;
       res.splice(1, 0, { type: 'Catálogo', t: 'Catálogo ' + top.t, s: 'Descarga el PDF', u: '/catalogos?q=' + encodeURIComponent(cq), i: 'fa-solid fa-file-pdf' });
     }
-    return res.slice(0, 8);
+    res = res.slice(0, 8);
+    // fichas técnicas de Belimo y DwyerOmega: enlazan al PDF en el sitio del fabricante
+    var ext = externalSheets(q);
+    if (ext.length) res = res.slice(0, 8 - ext.length).concat(ext);
+    return res;
+  }
+
+  /* ── FICHAS TÉCNICAS EXTERNAS (Belimo · DwyerOmega) ──
+     ~40,000 documentos alojados por los fabricantes: no se copian al sitio,
+     cada resultado abre la búsqueda de la ficha directamente en su servidor. */
+  var MAKERS = [
+    { n: 'Belimo', logo: 'belimo.png', k: /\bbelimo\b/, site: 'belimo.us' },
+    { n: 'DwyerOmega', logo: 'dwyer-omega.png', k: /\b(dwyer|omega|dwyeromega)\b/, site: 'dwyeromega.com' }
+  ];
+  function externalSheets(q) {
+    var brand = MAKERS.filter(function (m) { return m.k.test(q); });
+    var model = q.replace(MAKERS[0].k, '').replace(MAKERS[1].k, '').replace(/\b(ficha|tecnica|datasheet|pdf)\b/g, '').trim();
+    if (!brand.length) {
+      // un código de modelo suelto (p. ej. LF24-SR, 616KD) también se busca en ambos fabricantes
+      if (!/^[a-z0-9][a-z0-9.\-/]{3,}$/.test(model) || !/\d/.test(model) || !/[a-z]/.test(model)) return [];
+      brand = MAKERS;
+    }
+    if (!model) return [];
+    return brand.map(function (m) {
+      return {
+        type: 'Ficha externa', t: 'Ficha técnica ' + model.toUpperCase() + ' · ' + m.n, s: 'PDF en ' + m.site + ' (sitio del fabricante)',
+        u: 'https://www.google.com/search?q=' + encodeURIComponent(model + ' datasheet filetype:pdf site:' + m.site), logo: m.logo, ext: true
+      };
+    });
   }
 
   function rowHTML(it, k) {
@@ -153,7 +203,7 @@
       else if (input.value.trim()) location.href = '/marcas?q=' + encodeURIComponent(input.value.trim());
     });
     document.addEventListener('click', function (e) { if (!form.contains(e.target)) list.hidden = true; });
-    form.querySelectorAll('[data-q]').forEach(function (chip) {
+    form.querySelectorAll('button[data-q]').forEach(function (chip) {
       chip.addEventListener('click', function () { input.value = chip.dataset.q; input.focus(); render(); });
     });
   });

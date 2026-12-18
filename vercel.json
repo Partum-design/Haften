@@ -11,6 +11,286 @@
       "source": "/assets/catalogos/catalogo-haften-2025.pdf",
       "destination": "/assets/catalogos/catalogo-haften-2026.pdf",
       "permanent": false
+    },
+    {
+      "source": "/WebSite/Humidificadores",
+      "destination": "/humidificadores",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKE",
+      "destination": "/humidificadores/ske",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKS",
+      "destination": "/humidificadores/sks",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKG",
+      "destination": "/humidificadores/skg",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKH",
+      "destination": "/humidificadores/skh",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKVF",
+      "destination": "/humidificadores/skvf",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKRO",
+      "destination": "/humidificadores/skro",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKV",
+      "destination": "/humidificadores/skv",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKD",
+      "destination": "/humidificadores/skd",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Humidificador/SKR",
+      "destination": "/humidificadores/skr",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Deshumidificadores",
+      "destination": "/deshumidificadores",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Calefactores",
+      "destination": "/calefactores",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Marcas",
+      "destination": "/marcas",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Catalogos",
+      "destination": "/catalogos",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Contacto",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Nosotros",
+      "destination": "/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Multimedia",
+      "destination": "/multimedia",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/RedesSociales",
+      "destination": "/redes",
+      "permanent": true
+    },
+    {
+      "source": "/WebSite/Comunicados",
+      "destination": "/#comunicados",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo1.pdf",
+      "destination": "/assets/productos/docs/ske-manual-iom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo2.pdf",
+      "destination": "/assets/productos/docs/ske-guia-bacnet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo3.pdf",
+      "destination": "/assets/productos/docs/ske-guia-modbus.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo4.pdf",
+      "destination": "/assets/productos/docs/ske-guia-sdu-steam-distribution-unit-remoto.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo5.pdf",
+      "destination": "/assets/productos/docs/ske-checklist-de-arranque.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo6.pdf",
+      "destination": "/assets/productos/docs/sks-manual-iom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo7.pdf",
+      "destination": "/assets/productos/docs/sks-guia-bacnet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo8.pdf",
+      "destination": "/assets/productos/docs/sks-guia-modbus.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo9.pdf",
+      "destination": "/assets/productos/docs/sks-checklist-de-arranque.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo10.pdf",
+      "destination": "/assets/productos/docs/skg-manual-iom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo11.pdf",
+      "destination": "/assets/productos/docs/skg-guia-de-ajuste-de-combustion-en-campo.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo12.pdf",
+      "destination": "/assets/productos/docs/skg-guia-bacnet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo13.pdf",
+      "destination": "/assets/productos/docs/skg-guia-modbus.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo14.pdf",
+      "destination": "/assets/productos/docs/skg-checklist-de-arranque.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo15.pdf",
+      "destination": "/assets/productos/docs/skh-manual-iom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo16.pdf",
+      "destination": "/assets/productos/docs/skh-guia-bacnet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo17.pdf",
+      "destination": "/assets/productos/docs/skh-guia-modbus.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo18.pdf",
+      "destination": "/assets/productos/docs/skh-guia-de-distribucion-de-neblina-en-ducto.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo19.pdf",
+      "destination": "/assets/productos/docs/skh-guia-de-distribucion-de-neblina-al-espacio.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo22.pdf",
+      "destination": "/assets/productos/docs/skvf-manual-iom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo23.pdf",
+      "destination": "/assets/productos/docs/skvf-guia-bacnet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo24.pdf",
+      "destination": "/assets/productos/docs/skvf-guia-modbus.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo25.pdf",
+      "destination": "/assets/productos/docs/skro-manual-iom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo20.pdf",
+      "destination": "/assets/productos/docs/skv-manual-iom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo21.pdf",
+      "destination": "/assets/productos/docs/skv-guia-bacnet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo26.pdf",
+      "destination": "/assets/productos/docs/skd-manual-iom-multi-steam.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo27.pdf",
+      "destination": "/assets/productos/docs/skd-manual-iom-jacketed.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo35.pdf",
+      "destination": "/assets/productos/docs/minipac-folleto-tecnico-mp.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo36.pdf",
+      "destination": "/assets/productos/docs/fli-folleto-tecnico-fli.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo37.pdf",
+      "destination": "/assets/productos/docs/fli-especificacion-tecnica-fli.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo28.pdf",
+      "destination": "/assets/productos/docs/calefactores-guia-de-ingenieria.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo29.pdf",
+      "destination": "/assets/productos/docs/calefactores-opciones-de-nomenclatura.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo30.pdf",
+      "destination": "/assets/productos/docs/calefactores-instrucciones-de-instalacion.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo31.pdf",
+      "destination": "/assets/productos/docs/calefactores-instrucciones-de-instalacion-para-calefactores-con-protocolo-de-comunicacion.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo32.pdf",
+      "destination": "/assets/productos/docs/calefactores-guia-bacnet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo33.pdf",
+      "destination": "/assets/productos/docs/calefactores-guia-modbus.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Humidificadores/Archivo34.pdf",
+      "destination": "/assets/productos/docs/calefactores-controlador-hec.pdf",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -211,17 +491,6 @@
         }
       ],
       "destination": "/assets/catalogos/vaisala.pdf"
-    },
-    {
-      "source": "/WebSite/DownloadFileCatalog",
-      "has": [
-        {
-          "type": "query",
-          "key": "fileID",
-          "value": "27"
-        }
-      ],
-      "destination": "/assets/catalogos/setra.pdf"
     },
     {
       "source": "/documentos/flowcon.pdf",
