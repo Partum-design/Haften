@@ -293,3 +293,6 @@ a.prod-card, a.port-card { text-decoration: none; color: inherit; cursor: pointe
 }
 body.no-anim .hx-tag, body.no-anim .hx-logos-track { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .hx-tag, .hx-logos-track { animation: none !important; } }
+.hs-fix { padding: 9px 14px 7px; font-size: .78rem; color: #6b5a3e; border-bottom: 1px solid rgba(5, 22, 42, .06); }
+.hs-fix i { color: #c46f06; margin-right: 4px; }
+.hs-fix b { color: #7b241b; }

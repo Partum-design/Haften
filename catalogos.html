@@ -1516,7 +1516,7 @@
   <link rel="stylesheet" href="assets/css/pro.css">
   <link rel="stylesheet" href="assets/css/comunicados.css">
   <link rel="stylesheet" href="assets/css/ajustes.css">
-  <link rel="stylesheet" href="assets/css/belimo-docs.css">
+  <link rel="stylesheet" href="assets/css/biblioteca.css">
 </head>
 
 <body>
@@ -1638,6 +1638,8 @@
   <main class="catalog-sec" id="main">
     <div class="container">
 
+      <p class="fix-note" id="fixNote" role="status" hidden><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Mostrando resultados para <b id="fixTo"></b> <span class="fix-from">(escribiste “<span id="fixFrom"></span>”)</span> <button type="button" id="fixExact">Buscar exactamente lo que escribí</button></p>
+
       <!-- ── HAFTEN PRINCIPAL ── -->
       <section class="haften-feature rv" aria-labelledby="hx-h">
         <div class="hx-copy">
@@ -1673,32 +1675,8 @@
 
       <div class="collab-grid" id="collabGrid"></div>
 
-      <!-- ── BIBLIOTECA BELIMO (PDF alojados en belimo.com) ── -->
-      <section class="bd-sec" id="belimo" aria-labelledby="bd-h">
-        <div id="belimoDocs" class="bd-box">
-          <div class="bd-head">
-            <img class="bd-logo" src="assets/logos/belimo.png" alt="Belimo" loading="lazy">
-            <div class="bd-head-txt">
-              <div class="cx-eyebrow"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Biblioteca técnica Belimo</div>
-              <h2 id="bd-h" class="bd-title"><span data-bd-total>Miles de</span> documentos oficiales Belimo</h2>
-              <p class="bd-sub">Fichas técnicas, submittals, manuales e instrucciones de instalación, en inglés y español. Escribe un modelo (p. ej. <b>LMB24-MFT</b>) o “belimo” para ver todo.</p>
-            </div>
-            <div class="bd-n" aria-live="polite"><b id="bdCount">0</b><span>resultados</span></div>
-          </div>
-          <div class="bd-hint" id="bdHint">
-            <span>Prueba:</span>
-            <button type="button" class="bd-chip" data-bd-q="belimo">Todo Belimo</button>
-            <button type="button" class="bd-chip" data-bd-q="submittal">Submittals</button>
-            <button type="button" class="bd-chip" data-bd-q="energy valve">Energy Valve</button>
-            <button type="button" class="bd-chip" data-bd-q="butterfly">Butterfly</button>
-            <button type="button" class="bd-chip" data-bd-q="español">En español</button>
-            <button type="button" class="bd-chip" data-bd-q="LMB24">LMB24</button>
-          </div>
-          <ul class="bd-list" id="bdList"></ul>
-          <button type="button" class="bd-more" id="bdMore" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span>Mostrar más</span></button>
-          <p class="bd-foot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Los documentos se abren desde el servidor oficial de Belimo, siempre en su versión más reciente.</p>
-        </div>
-      </section>
+      <!-- ── BIBLIOTECAS TÉCNICAS POR MARCA (PDF alojados en el sitio de cada fabricante) ── -->
+      <section class="bd-sec" id="biblioteca" aria-label="Bibliotecas técnicas por marca" hidden></section>
 
       <!-- ── FICHAS TÉCNICAS ── -->
       <section class="fichas-sec" id="fichas" aria-labelledby="fichas-h">
@@ -1799,7 +1777,8 @@
       </div>
     </div>
   </footer>
-  <script src="assets/js/belimo-docs.js"></script>
+  <script src="assets/js/fuzzy.js"></script>
+  <script src="assets/js/biblioteca.js"></script>
   <script>
     let fontScale = 1;
 
@@ -2481,9 +2460,13 @@
 
     // resalta coincidencias sin romper acentos
     function mark(text, q) {
-      if (!q) return esc(text);
-      const n = norm(text); let out = '', i = 0, k;
-      while ((k = n.indexOf(q, i)) >= 0) { out += esc(text.slice(i, k)) + '<mark>' + esc(text.slice(k, k + q.length)) + '</mark>'; i = k + q.length; }
+      const ws = String(q || '').split(/\s+/).filter(w => w.length > 1);
+      if (!ws.length) return esc(text);
+      const n = norm(text), spans = [];
+      ws.forEach(w => { let i = 0, k; while ((k = n.indexOf(w, i)) >= 0) { spans.push([k, k + w.length]); i = k + w.length; } });
+      spans.sort((a, b) => a[0] - b[0]);
+      let out = '', i = 0;
+      spans.forEach(([a, b]) => { if (a < i) return; out += esc(text.slice(i, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; i = b; });
       return out + esc(text.slice(i));
     }
 
@@ -2575,33 +2558,51 @@
     const fichas = [...document.querySelectorAll('.ficha')];
     let currentCat = 'all';
 
+    // ── búsqueda tolerante a errores: vocabulario de todo lo que hay en la página ──
+    const HAFTEN_KW = 'haften catalogo 2026 2025 general';
+    const vocab = window.HCatVocab = new HFuzzy.Vocab();
+    vocab.add(HAFTEN_KW, 5);
+    collabCatalogs.forEach(c => vocab.add(c.name, 50).add(c.tags.join(' ') + ' ' + c.desc, 2));
+    fichas.forEach(f => vocab.add(f.dataset.search, 1));
+    Object.values(CAT_LABEL).forEach(l => vocab.add(l, 5));
+    (window.HAFTEN_BRANDS || []).forEach(b => vocab.add(b.n, 50).add(b.k, 2));
+    const hit = (hay, q) => !q || HFuzzy.matchAll(hay, q);
+    const fixNote = document.getElementById('fixNote');
+    let exact = false;
+
     let bdN = 0;
     function matches(q) {
-      const haften = !q || norm('haften catalogo 2026 2025 general').includes(q);
+      const haften = hit(HAFTEN_KW, q);
       const byCat = { all: 0, haften: haften ? 1 : 0, hvac: 0, bms: 0, medicion: 0, variadores: 0, fichas: 0 };
-      cards.forEach(c => { if (!q || c.dataset.search.includes(q)) { byCat.all++; c.dataset.cats.split(' ').forEach(k => byCat[k]++); } });
-      fichas.forEach(f => { if (!q || f.dataset.search.includes(q)) { byCat.fichas++; byCat.all++; } });
+      cards.forEach(c => { if (hit(c.dataset.search, q)) { byCat.all++; c.dataset.cats.split(' ').forEach(k => byCat[k]++); } });
+      fichas.forEach(f => { if (hit(f.dataset.search, q)) { byCat.fichas++; byCat.all++; } });
       byCat.all += byCat.haften + bdN;
       byCat.fichas += bdN;
       return byCat;
     }
 
     function filterCatalogs() {
-      const raw = searchInput.value.trim(), q = norm(raw);
+      const raw = searchInput.value.trim();
+      let q = norm(raw);
       clearBtn.hidden = !raw;
+      // "beilmo" → "belimo": si una palabra no existe, se usa la más parecida
+      const fix = q && !exact ? vocab.correct(q) : { q, fixed: false };
+      if (fix.fixed) q = fix.q;
+      fixNote.hidden = !fix.fixed;
+      if (fix.fixed) { document.getElementById('fixTo').textContent = fix.q; document.getElementById('fixFrom').textContent = raw; }
       const showCollab = !['haften', 'fichas'].includes(currentCat);
       const showFichas = currentCat === 'all' || currentCat === 'fichas';
       let nCollab = 0, nFichas = 0;
 
       cards.forEach(card => {
-        const show = showCollab && (currentCat === 'all' || card.dataset.cats.split(' ').includes(currentCat)) && (!q || card.dataset.search.includes(q));
+        const show = showCollab && (currentCat === 'all' || card.dataset.cats.split(' ').includes(currentCat)) && hit(card.dataset.search, q);
         card.classList.toggle('hidden', !show);
         if (show) { nCollab++; const t = card.querySelector('.cat-title'); t.innerHTML = mark(t.dataset.t, q); }
       });
       document.querySelectorAll('.ficha-group').forEach(g => {
         let n = 0;
         g.querySelectorAll('.ficha').forEach(f => {
-          const show = showFichas && (!q || f.dataset.search.includes(q));
+          const show = showFichas && hit(f.dataset.search, q);
           f.hidden = !show;
           if (show) { n++; f.querySelectorAll('[data-t]').forEach(s => s.innerHTML = mark(s.dataset.t, q)); }
         });
@@ -2611,15 +2612,15 @@
         nFichas += n;
       });
 
-      const showHaften = (currentCat === 'all' || currentCat === 'haften') && (!q || norm('haften catalogo 2026 2025 general').includes(q));
+      const showHaften = (currentCat === 'all' || currentCat === 'haften') && hit(HAFTEN_KW, q);
       haftenFeature.hidden = !showHaften;
       collabDivider.hidden = nCollab === 0;
       collabGrid.hidden = nCollab === 0;
       fichasSec.hidden = nFichas === 0;
 
-      // Biblioteca Belimo (índice externo, se carga bajo demanda)
-      const bdShown = window.BelimoDocs ? window.BelimoDocs.filter(raw, currentCat) : 0;
-      bdN = window.BelimoDocs ? window.BelimoDocs.hits() : 0;
+      // Bibliotecas técnicas por marca (índices externos, se cargan bajo demanda)
+      const bdShown = window.Biblioteca ? window.Biblioteca.filter(q, currentCat) : 0;
+      bdN = window.Biblioteca ? window.Biblioteca.hits() : 0;
       const counts = matches(q);
       filterTabs.forEach(t => { const n = counts[t.dataset.cat]; t.querySelector('.f-n').textContent = n; t.classList.toggle('is-zero', !n); });
       const total = nCollab + nFichas + bdShown + (showHaften ? haftenCatalogs.length : 0);
@@ -2639,7 +2640,9 @@
         const box = tab.parentNode; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: tab.offsetLeft - 16, behavior: 'smooth' });
       });
     });
+    document.getElementById('fixExact').addEventListener('click', () => { exact = true; filterCatalogs(); });
     searchInput.addEventListener('input', () => {
+      exact = false;
       clearTimeout(tm); tm = setTimeout(filterCatalogs, 90);
       try { const u = new URL(location); searchInput.value ? u.searchParams.set('q', searchInput.value) : u.searchParams.delete('q'); history.replaceState(null, '', u); } catch (e) { }
     });
@@ -2659,7 +2662,7 @@
     // INIT (admite ?q= para enlazar búsquedas)
     try { const q0 = new URLSearchParams(location.search).get('q'); if (q0) searchInput.value = q0; } catch (e) { }
     filterCatalogs();
-    document.addEventListener('belimo-docs:ready', filterCatalogs);
+    document.addEventListener('biblioteca:ready', filterCatalogs);
   </script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/comunicados.js"></script>

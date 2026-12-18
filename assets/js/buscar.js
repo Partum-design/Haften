@@ -101,9 +101,22 @@
     IDX.push({ type: 'Modelo', t: m[0], s: m[1], u: '/' + m[2], i: 'fa-solid fa-box-open', h: norm(m[0] + ' ' + m[1] + ' ' + m[3]) });
   });
 
+  /* vocabulario para corregir errores de escritura ("beilmo" → "belimo") */
+  var VOCAB = null;
+  function vocab() {
+    if (VOCAB || !window.HFuzzy) return VOCAB;
+    VOCAB = new window.HFuzzy.Vocab();
+    IDX.forEach(function (it) { VOCAB.add(it.t, it.type === 'Marca' ? 50 : 5).add(it.h, 1); });
+    LIBS.forEach(function (b) { VOCAB.add(b.nombre, 50); });
+    return VOCAB;
+  }
+  var lastFix = null;
   function search(q) {
     q = norm(q).trim();
+    lastFix = null;
     if (!q) return [];
+    var v = vocab();
+    if (v) { var c = v.correct(q); if (c.fixed) { lastFix = c.q; q = c.q; } }
     var words = q.split(/\s+/);
     var out = [];
     IDX.forEach(function (it) {
@@ -125,44 +138,54 @@
       res.splice(1, 0, { type: 'Catálogo', t: 'Catálogo ' + top.t, s: 'Descarga el PDF', u: '/catalogos?q=' + encodeURIComponent(cq), i: 'fa-solid fa-file-pdf' });
     }
     res = res.slice(0, 8);
-    // fichas técnicas de Belimo y DwyerOmega: enlazan al PDF en el sitio del fabricante
-    var ext = externalSheets(q);
+    // bibliotecas técnicas (documentos oficiales de cada marca, en /catalogos)
+    var ext = libraryRows(q);
     if (ext.length) res = res.slice(0, 8 - ext.length).concat(ext);
     return res;
   }
 
-  /* ── FICHAS TÉCNICAS EXTERNAS (Belimo · DwyerOmega) ──
-     ~40,000 documentos alojados por los fabricantes: no se copian al sitio,
-     cada resultado abre la búsqueda de la ficha directamente en su servidor. */
-  var MAKERS = [
-    { n: 'Belimo', logo: 'belimo.png', k: /\bbelimo\b/, site: 'belimo.us' },
-    { n: 'DwyerOmega', logo: 'dwyer-omega.png', k: /\b(dwyer|omega|dwyeromega)\b/, site: 'dwyeromega.com' }
-  ];
-  function externalSheets(q) {
-    var brand = MAKERS.filter(function (m) { return m.k.test(q); });
-    var model = q.replace(MAKERS[0].k, '').replace(MAKERS[1].k, '').replace(/\b(ficha|tecnica|datasheet|pdf)\b/g, '').trim();
-    if (!brand.length) {
-      // un código de modelo suelto (p. ej. LF24-SR, 616KD) también se busca en ambos fabricantes
-      if (!/^[a-z0-9][a-z0-9.\-/]{3,}$/.test(model) || !/\d/.test(model) || !/[a-z]/.test(model)) return [];
-      brand = MAKERS;
-    }
-    var out = [];
-    // Belimo: biblioteca propia en /catalogos (índice de los PDF oficiales de belimo.com)
-    if (brand[0] === MAKERS[0]) {
+  /* ── BIBLIOTECAS TÉCNICAS ──
+     Miles de PDF alojados por los fabricantes: no se copian al sitio; el índice
+     (assets/data/docs/index.json) dice qué marcas tienen biblioteca y la búsqueda
+     se hace en /catalogos. Las marcas sin biblioteca todavía (DwyerOmega)
+     siguen buscando la ficha en el sitio del fabricante. */
+  var LIBS = [];
+  var libsLoading = null;
+  function loadLibs() {
+    if (libsLoading) return libsLoading;
+    libsLoading = fetch('/assets/data/docs/index.json').then(function (r) { return r.json(); })
+      .then(function (j) { LIBS = j.marcas || []; VOCAB = null; }).catch(function () { LIBS = []; });
+    return libsLoading;
+  }
+  var FALLBACK = [{ n: 'DwyerOmega', id: 'dwyer-omega', logo: 'dwyer-omega.png', k: /\b(dwyer|omega|dwyeromega)\b/, site: 'dwyeromega.com' }];
+  var isModel = function (w) { return /^[a-z0-9][a-z0-9.\-/]{2,}$/.test(w) && /\d/.test(w) && /[a-z]/.test(w); };
+  function libraryRows(q) {
+    var words = q.split(/\s+/).filter(Boolean), out = [];
+    var named = LIBS.filter(function (b) {
+      var keys = norm(b.nombre + ' ' + b.id).split(/[^a-z0-9]+/);
+      return words.some(function (w) { return w.length >= 3 && keys.some(function (k) { return k.indexOf(w) === 0; }); });
+    });
+    var rest = words.filter(function (w) {
+      return !LIBS.some(function (b) { return norm(b.nombre + ' ' + b.id).split(/[^a-z0-9]+/).some(function (k) { return w.length >= 3 && k.indexOf(w) === 0; }); });
+    }).join(' ').replace(/\b(ficha|tecnica|datasheet|pdf|documentos?|biblioteca)\b/g, '').trim();
+    named.forEach(function (b) {
       out.push({
-        type: 'Documentos', t: model ? 'Documentos Belimo · ' + model.toUpperCase() : 'Biblioteca técnica Belimo',
-        s: model ? 'Fichas, submittals y manuales: ver o descargar' : 'Miles de fichas, submittals y manuales oficiales',
-        u: '/catalogos?q=' + encodeURIComponent(model ? model : 'belimo') + '#belimo', logo: MAKERS[0].logo
+        type: 'Documentos', t: rest ? 'Biblioteca ' + b.nombre + ' · ' + rest.toUpperCase() : 'Biblioteca técnica ' + b.nombre,
+        s: rest ? 'Fichas, submittals y manuales: ver o descargar' : b.n.toLocaleString('es-MX') + ' fichas, submittals y manuales oficiales',
+        u: '/catalogos?q=' + encodeURIComponent((b.nombre + ' ' + rest).trim()) + '#biblioteca', logo: b.logo
       });
-      brand = brand.slice(1);
+    });
+    // un código de modelo suelto (p. ej. LMB24-MFT) se busca en todas las bibliotecas
+    if (!named.length && LIBS.length && rest && words.some(isModel)) {
+      out.push({ type: 'Documentos', t: 'Buscar ' + rest.toUpperCase() + ' en bibliotecas técnicas', s: 'Documentos oficiales de ' + LIBS.length + (LIBS.length === 1 ? ' marca' : ' marcas'), u: '/catalogos?q=' + encodeURIComponent(rest) + '#biblioteca', i: 'fa-solid fa-folder-open' });
     }
-    if (!model) return out;
-    return out.concat(brand.map(function (m) {
-      return {
-        type: 'Ficha externa', t: 'Ficha técnica ' + model.toUpperCase() + ' · ' + m.n, s: 'PDF en ' + m.site + ' (sitio del fabricante)',
-        u: 'https://www.google.com/search?q=' + encodeURIComponent(model + ' datasheet filetype:pdf site:' + m.site), logo: m.logo, ext: true
-      };
-    }));
+    FALLBACK.forEach(function (m) {
+      if (LIBS.some(function (b) { return b.id === m.id; })) return;
+      var model = q.replace(m.k, '').replace(/\b(ficha|tecnica|datasheet|pdf)\b/g, '').trim();
+      if (!model || !(m.k.test(q) || isModel(model))) return;
+      out.push({ type: 'Ficha externa', t: 'Ficha técnica ' + model.toUpperCase() + ' · ' + m.n, s: 'PDF en ' + m.site + ' (sitio del fabricante)', u: 'https://www.google.com/search?q=' + encodeURIComponent(model + ' datasheet filetype:pdf site:' + m.site), logo: m.logo, ext: true });
+    });
+    return out.slice(0, 3);
   }
 
   function rowHTML(it, k) {
@@ -184,9 +207,9 @@
       items = search(input.value);
       cur = -1;
       if (!input.value.trim()) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
-      list.innerHTML = items.length
+      list.innerHTML = (lastFix && items.length ? '<div class="hs-fix"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Resultados para <b>' + esc(lastFix) + '</b></div>' : '') + (items.length
         ? items.map(rowHTML).join('')
-        : '<div class="hs-empty">Sin resultados para “' + esc(input.value) + '”. <a href="/contacto">Pregúntale a un asesor</a></div>';
+        : '<div class="hs-empty">Sin resultados para “' + esc(input.value) + '”. <a href="/contacto">Pregúntale a un asesor</a></div>');
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
     }
@@ -199,6 +222,7 @@
       rows[cur].scrollIntoView({ block: 'nearest' });
     }
     input.addEventListener('input', render);
+    input.addEventListener('focus', function () { loadLibs().then(function () { if (input.value.trim()) render(); }); }, { once: true });
     input.addEventListener('focus', function () { if (input.value.trim()) render(); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); setCur(cur + 1); }
