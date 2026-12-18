@@ -218,6 +218,19 @@
       wall.innerHTML = BRANDS.map(function (b) {
         return '<span title="' + esc(b.n) + '"><img src="assets/logos/' + b.f + '" alt="' + esc(b.n) + '" loading="lazy"></span>';
       }).join('');
+      /* columnas que no dejen un logo solo; la última fila incompleta va centrada */
+      var wallLayout = function () {
+        var cells = wall.children, n = cells.length;
+        var opts = window.matchMedia('(max-width: 560px)').matches ? [3, 4] : [4, 3, 5];
+        var cols = opts.filter(function (c) { return n % c === 0; })[0] ||
+                   opts.filter(function (c) { return n % c !== 1; })[0] || opts[0];
+        var rest = n % cols;
+        wall.style.setProperty('--wall-cols', cols * 2);
+        for (var i = 0; i < n; i++) cells[i].style.gridColumn = 'span 2';
+        if (rest) cells[n - rest].style.gridColumn = (cols - rest + 1) + ' / span 2';
+      };
+      wallLayout();
+      window.addEventListener('resize', wallLayout);
     }
   }
 

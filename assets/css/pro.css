@@ -462,7 +462,7 @@ body.no-anim .br-track { animation: none !important; }
 }
 .hs2-logos span:hover { transform: translateY(-4px) rotate(-1.5deg); }
 .hs2-logos img { width: 100%; height: 100%; object-fit: contain; }
-.hs2-logos.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.hs2-logos.wall { display: grid; grid-template-columns: repeat(var(--wall-cols, 8), 1fr); gap: 8px; }
 .hs2-logos.wall span { width: auto; height: 44px; padding: 7px 10px; border-radius: 12px; }
 .hs2-cities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; position: relative; }
 .hs2-cities span {
@@ -898,7 +898,7 @@ html.menu-open .hz-wa, html.menu-open .hz-fab, html.menu-open .hz-nudge, html.me
 }
 h1, h2, h3, h4, .hs2-card h3, .xr-title, .br-title { -webkit-hyphens: manual !important; hyphens: manual !important; }
 @media (max-width: 560px) {
-  .hs2-logos.wall { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .hs2-logos.wall { gap: 6px; }
   .hs2-logos.wall span { height: 38px; padding: 6px 8px; border-radius: 10px; }
   .hs2-card p { font-size: .9rem; }
 }
