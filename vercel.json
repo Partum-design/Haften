@@ -295,6 +295,10 @@
   ],
   "rewrites": [
     {
+      "source": "/docs/belimo/:path*",
+      "destination": "https://www.belimo.com/mam/:path*"
+    },
+    {
       "source": "/WebSite/DownloadFileCatalog",
       "has": [
         {

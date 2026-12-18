@@ -1516,6 +1516,7 @@
   <link rel="stylesheet" href="assets/css/pro.css">
   <link rel="stylesheet" href="assets/css/comunicados.css">
   <link rel="stylesheet" href="assets/css/ajustes.css">
+  <link rel="stylesheet" href="assets/css/belimo-docs.css">
 </head>
 
 <body>
@@ -1672,6 +1673,33 @@
 
       <div class="collab-grid" id="collabGrid"></div>
 
+      <!-- ── BIBLIOTECA BELIMO (PDF alojados en belimo.com) ── -->
+      <section class="bd-sec" id="belimo" aria-labelledby="bd-h">
+        <div id="belimoDocs" class="bd-box">
+          <div class="bd-head">
+            <img class="bd-logo" src="assets/logos/belimo.png" alt="Belimo" loading="lazy">
+            <div class="bd-head-txt">
+              <div class="cx-eyebrow"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Biblioteca técnica Belimo</div>
+              <h2 id="bd-h" class="bd-title"><span data-bd-total>Miles de</span> documentos oficiales Belimo</h2>
+              <p class="bd-sub">Fichas técnicas, submittals, manuales e instrucciones de instalación, en inglés y español. Escribe un modelo (p. ej. <b>LMB24-MFT</b>) o “belimo” para ver todo.</p>
+            </div>
+            <div class="bd-n" aria-live="polite"><b id="bdCount">0</b><span>resultados</span></div>
+          </div>
+          <div class="bd-hint" id="bdHint">
+            <span>Prueba:</span>
+            <button type="button" class="bd-chip" data-bd-q="belimo">Todo Belimo</button>
+            <button type="button" class="bd-chip" data-bd-q="submittal">Submittals</button>
+            <button type="button" class="bd-chip" data-bd-q="energy valve">Energy Valve</button>
+            <button type="button" class="bd-chip" data-bd-q="butterfly">Butterfly</button>
+            <button type="button" class="bd-chip" data-bd-q="español">En español</button>
+            <button type="button" class="bd-chip" data-bd-q="LMB24">LMB24</button>
+          </div>
+          <ul class="bd-list" id="bdList"></ul>
+          <button type="button" class="bd-more" id="bdMore" hidden><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span>Mostrar más</span></button>
+          <p class="bd-foot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Los documentos se abren desde el servidor oficial de Belimo, siempre en su versión más reciente.</p>
+        </div>
+      </section>
+
       <!-- ── FICHAS TÉCNICAS ── -->
       <section class="fichas-sec" id="fichas" aria-labelledby="fichas-h">
         <div class="cx-head rv">
@@ -1771,6 +1799,7 @@
       </div>
     </div>
   </footer>
+  <script src="assets/js/belimo-docs.js"></script>
   <script>
     let fontScale = 1;
 
@@ -2546,12 +2575,14 @@
     const fichas = [...document.querySelectorAll('.ficha')];
     let currentCat = 'all';
 
+    let bdN = 0;
     function matches(q) {
       const haften = !q || norm('haften catalogo 2026 2025 general').includes(q);
       const byCat = { all: 0, haften: haften ? 1 : 0, hvac: 0, bms: 0, medicion: 0, variadores: 0, fichas: 0 };
       cards.forEach(c => { if (!q || c.dataset.search.includes(q)) { byCat.all++; c.dataset.cats.split(' ').forEach(k => byCat[k]++); } });
       fichas.forEach(f => { if (!q || f.dataset.search.includes(q)) { byCat.fichas++; byCat.all++; } });
-      byCat.all += byCat.haften;
+      byCat.all += byCat.haften + bdN;
+      byCat.fichas += bdN;
       return byCat;
     }
 
@@ -2586,9 +2617,12 @@
       collabGrid.hidden = nCollab === 0;
       fichasSec.hidden = nFichas === 0;
 
+      // Biblioteca Belimo (índice externo, se carga bajo demanda)
+      const bdShown = window.BelimoDocs ? window.BelimoDocs.filter(raw, currentCat) : 0;
+      bdN = window.BelimoDocs ? window.BelimoDocs.hits() : 0;
       const counts = matches(q);
       filterTabs.forEach(t => { const n = counts[t.dataset.cat]; t.querySelector('.f-n').textContent = n; t.classList.toggle('is-zero', !n); });
-      const total = nCollab + nFichas + (showHaften ? haftenCatalogs.length : 0);
+      const total = nCollab + nFichas + bdShown + (showHaften ? haftenCatalogs.length : 0);
       filterCount.innerHTML = `<b>${total}</b> documento${total === 1 ? '' : 's'}`;
       document.getElementById('emptyQ').textContent = raw || CAT_LABEL[currentCat] || '';
       emptyState.classList.toggle('show', total === 0);
@@ -2625,6 +2659,7 @@
     // INIT (admite ?q= para enlazar búsquedas)
     try { const q0 = new URLSearchParams(location.search).get('q'); if (q0) searchInput.value = q0; } catch (e) { }
     filterCatalogs();
+    document.addEventListener('belimo-docs:ready', filterCatalogs);
   </script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/comunicados.js"></script>

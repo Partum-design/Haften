@@ -146,13 +146,23 @@
       if (!/^[a-z0-9][a-z0-9.\-/]{3,}$/.test(model) || !/\d/.test(model) || !/[a-z]/.test(model)) return [];
       brand = MAKERS;
     }
-    if (!model) return [];
-    return brand.map(function (m) {
+    var out = [];
+    // Belimo: biblioteca propia en /catalogos (índice de los PDF oficiales de belimo.com)
+    if (brand[0] === MAKERS[0]) {
+      out.push({
+        type: 'Documentos', t: model ? 'Documentos Belimo · ' + model.toUpperCase() : 'Biblioteca técnica Belimo',
+        s: model ? 'Fichas, submittals y manuales: ver o descargar' : 'Miles de fichas, submittals y manuales oficiales',
+        u: '/catalogos?q=' + encodeURIComponent(model ? model : 'belimo') + '#belimo', logo: MAKERS[0].logo
+      });
+      brand = brand.slice(1);
+    }
+    if (!model) return out;
+    return out.concat(brand.map(function (m) {
       return {
         type: 'Ficha externa', t: 'Ficha técnica ' + model.toUpperCase() + ' · ' + m.n, s: 'PDF en ' + m.site + ' (sitio del fabricante)',
         u: 'https://www.google.com/search?q=' + encodeURIComponent(model + ' datasheet filetype:pdf site:' + m.site), logo: m.logo, ext: true
       };
-    });
+    }));
   }
 
   function rowHTML(it, k) {
