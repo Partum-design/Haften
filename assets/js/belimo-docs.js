@@ -1,8 +1,8 @@
 /* HAFTEN — Biblioteca de documentos Belimo (/catalogos)
    Los PDF no se alojan en Haften: el índice (assets/data/belimo-docs.json) solo
    guarda título y ruta. "Ver" abre el PDF original de belimo.com en otra pestaña;
-   "Descargar" lo baja a través de /docs/belimo/… (reescritura en vercel.json),
-   para que el navegador lo guarde con su nombre en vez de solo abrirlo.
+   "Descargar" apunta al mismo PDF con el atributo download (Belimo bloquea
+   servidores intermedios, así que no se puede pasar por el dominio de Haften).
    Para regenerar el índice: python3 tools/belimo_docs.py crawl */
 (function () {
   'use strict';
@@ -61,7 +61,6 @@
 
   function row(d, words) {
     var url = BASE + d.p;
-    var dl = '/docs/belimo/' + d.p;
     var file = decodeURIComponent(d.p.split('/').pop());
     var meta = (TYPE[d.ty] || 'Documento') + (LANG[d.l] ? ' · ' + LANG[d.l] : '');
     return '<li class="bd-item">' +
@@ -70,7 +69,7 @@
       '<span class="bd-meta">' + esc(meta) + '</span><span class="bd-file" title="' + esc(file) + '">' + mark(file, words) + '</span></span>' +
       '<span class="bd-acts">' +
       '<a class="bd-btn" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="Ver ' + esc(d.t) + ' en otra pestaña"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>Ver</span></a>' +
-      '<a class="bd-btn is-pri" href="' + esc(dl) + '" download="' + esc(file) + '" aria-label="Descargar ' + esc(d.t) + '"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Descargar</span></a>' +
+      '<a class="bd-btn is-pri" href="' + esc(url) + '" download="' + esc(file) + '" target="_blank" rel="noopener" aria-label="Descargar ' + esc(d.t) + '"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Descargar</span></a>' +
       '</span></li>';
   }
 
