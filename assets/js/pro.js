@@ -217,7 +217,16 @@
     if (wall && BRANDS.length) {
       wall.innerHTML = BRANDS.map(function (b) {
         return '<span title="' + esc(b.n) + '"><img src="assets/logos/' + b.f + '" alt="' + esc(b.n) + '" loading="lazy"></span>';
-      }).join('');
+      }).join('') + '<a class="hs2-more" href="/marcas">Ver todas las marcas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
+      /* la tarjeta final ocupa los huecos de la última fila: ningún logo queda solo */
+      var more = wall.querySelector('.hs2-more');
+      var fitMore = function () {
+        var cols = getComputedStyle(wall).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+        var rem = BRANDS.length % cols;
+        more.style.gridColumn = 'span ' + (rem ? cols - rem : cols);
+      };
+      fitMore();
+      window.addEventListener('resize', fitMore);
     }
   }
 
